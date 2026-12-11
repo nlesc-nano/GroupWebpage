@@ -1,15 +1,24 @@
 <script lang="ts">
-	import { contactForm, group } from '$lib/content/site';
+	import { contactForm, group } from '#lib/content/site.ts';
 
 	let firstName = $state('');
 	let lastName = $state('');
 	let institute = $state('');
 	let email = $state('');
 	let message = $state('');
+	// Spam trap: people never see this field, so only bots fill it in.
+	let website = $state('');
 	let status: 'idle' | 'submitting' | 'success' | 'error' = $state('idle');
 
 	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
+
+		if (website) {
+			// A bot filled in the hidden field: act as if it worked, but send nothing.
+			status = 'success';
+			return;
+		}
+
 		status = 'submitting';
 
 		try {
@@ -47,6 +56,12 @@
 </script>
 
 <form class="contact-form" onsubmit={handleSubmit}>
+	<div class="trap" aria-hidden="true">
+		<label>
+			<span>Website</span>
+			<input type="text" name="website" bind:value={website} tabindex="-1" autocomplete="off" />
+		</label>
+	</div>
 	<div class="form-row">
 		<label>
 			<span>First name</span>
@@ -95,6 +110,14 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 16px;
+	}
+
+	.trap {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
 	}
 
 	label {

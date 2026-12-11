@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import { reveal } from '$lib/actions/reveal';
-	import { group } from '$lib/content/site';
-	import rawPublications from '$lib/content/publications.json';
-	import { formatVenue, type PublicationRecord } from '$lib/content/publicationTypes';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import { reveal } from '#lib/actions/reveal.ts';
+	import { group } from '#lib/content/site.ts';
+	import rawPublications from '#lib/content/publications.json';
+	import { formatVenue, type PublicationRecord } from '#lib/content/publicationTypes.ts';
 
 	const publications = rawPublications as PublicationRecord[];
 	const groupedPublications = Object.entries(
@@ -20,20 +20,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Publications | {group.shortName}</title>
-	<meta
-		name="description"
-		content="Ivan Infante's publication record from the Scopus export dated 9 July 2026."
-	/>
-	<meta property="og:title" content={`Publications | ${group.shortName}`} />
-	<meta
-		property="og:description"
-		content="Ivan Infante's publication record from the Scopus export dated 9 July 2026."
-	/>
-	<meta name="twitter:title" content={`Publications | ${group.shortName}`} />
-</svelte:head>
-
 <SiteHeader currentPage="publications" />
 
 <main id="main-content">
@@ -41,8 +27,8 @@
 		<p class="eyebrow">Publication record</p>
 		<h1>Publications</h1>
 		<p>
-			Ivan Infante's publication record, generated from a Scopus BibTeX export dated 9 July
-			2026. Records are grouped by year and sorted newest first.
+			Ivan Infante's publication record, generated from his Scopus BibTeX export. Records are
+			grouped by year and sorted newest first.
 		</p>
 		<div class="publication-stats">
 			<div class="reveal" use:reveal>

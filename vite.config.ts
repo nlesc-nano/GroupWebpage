@@ -2,7 +2,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-const base = process.env.BASE_PATH ?? '';
+const base = (process.env.BASE_PATH ?? '') as '' | `/${string}`;
 
 export default defineConfig({
 	plugins: [
@@ -21,8 +21,7 @@ export default defineConfig({
 				// Absolute from site root so nested routes like /publications/
 				// do not resolve ./_app and ./logos under the wrong folder.
 				relative: false
-			},
-			trailingSlash: 'always'
+			}
 		})
 	]
 });

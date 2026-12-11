@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve, asset } from '$app/paths';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
-	import ContactForm from '$lib/components/ContactForm.svelte';
-	import { reveal } from '$lib/actions/reveal';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
+	import ContactForm from '#lib/components/ContactForm.svelte';
+	import { reveal } from '#lib/actions/reveal.ts';
 	import {
 		alumni,
 		group,
@@ -13,12 +13,10 @@
 		researchAreas,
 		software,
 		visitors
-	} from '$lib/content/site';
-	import rawPublications from '$lib/content/publications.json';
-	import { formatAuthors, formatVenue, type PublicationRecord } from '$lib/content/publicationTypes';
+	} from '#lib/content/site.ts';
+	import { formatAuthors, formatVenue } from '#lib/content/publicationTypes.ts';
 
-	const allPublications = rawPublications as PublicationRecord[];
-	const highlightedPublications = allPublications.filter((publication) => publication.highlighted);
+	let { data } = $props();
 
 	// Photos and logos are dropped in later; hide the image if the file is not there yet
 	// so the initials avatar / index number fallback shows instead of a broken image.
@@ -38,10 +36,6 @@
 			.toUpperCase();
 	}
 </script>
-
-<svelte:head>
-	<title>{group.name}</title>
-</svelte:head>
 
 <SiteHeader />
 
@@ -78,26 +72,32 @@
 			</div>
 		</div>
 		{#if group.heroImage}
-			<div class="hero-visual reveal" use:reveal>
+			<figure class="hero-visual reveal" use:reveal>
 				<img
 					src={asset(group.heroImage)}
-					alt="Atomistic colloidal quantum dot with ligand shell"
-					width="900"
-					height="900"
+					alt={group.heroImageAlt}
+					width="879"
+					height="846"
 					loading="eager"
+					fetchpriority="high"
 					decoding="async"
 				/>
-			</div>
+				<figcaption>
+					<a href={group.heroCredit.href} target="_blank" rel="noopener noreferrer">
+						{group.heroCredit.label}
+					</a>
+				</figcaption>
+			</figure>
 		{/if}
 	</section>
 
 	<section class="intro-band" aria-label="Research positioning">
 		<div class="reveal" use:reveal>
-			<span class="metric">4</span>
+			<span class="metric">{researchAreas.length}</span>
 			<span>Research directions</span>
 		</div>
 		<div class="reveal" use:reveal>
-			<span class="metric">5</span>
+			<span class="metric">{software.length}</span>
 			<span>Active software and platform projects</span>
 		</div>
 		<div class="reveal" use:reveal>
@@ -162,7 +162,7 @@
 			<h2>Software and resources</h2>
 			<p>
 				Open platforms and computational tools developed by the group for model construction,
-				force-field training, excited-state analysis, and large-scale simulations.
+				force-field training, excited-state analysis, visualisation, and large-scale simulations.
 			</p>
 		</div>
 		<div class="software-stack">
@@ -347,12 +347,12 @@
 			<p class="eyebrow">Selected outputs</p>
 			<h2>Highlighted publications</h2>
 			<p>
-				A curated selection from Ivan Infante's Scopus publication export dated 9 July 2026.
+				A curated selection from Ivan Infante's Scopus publication record.
 				The complete record is available on the publications page.
 			</p>
 		</div>
 		<div class="publication-list">
-			{#each highlightedPublications as publication, index}
+			{#each data.highlightedPublications as publication, index}
 				<article
 					class="publication reveal"
 					use:reveal
@@ -370,7 +370,7 @@
 				</article>
 			{/each}
 		</div>
-		<a class="publication-link" href={resolve('/publications/')}>View all {allPublications.length} publications</a>
+		<a class="publication-link" href={resolve('publications/')}>View all {data.publicationCount} publications</a>
 	</section>
 
 	<section class="section two-column news-contact">
@@ -487,6 +487,17 @@
 		display: grid;
 		place-items: center;
 		min-width: 0;
+		margin: 0;
+	}
+
+	.hero-visual figcaption {
+		margin-top: 6px;
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+
+	.hero-visual figcaption a:hover {
+		color: var(--teal);
 	}
 
 	.hero-visual img {
@@ -648,7 +659,6 @@
 	}
 
 	.research-card,
-	.project-card,
 	.person-card,
 	.software-card,
 	.contact-panel {
@@ -662,7 +672,6 @@
 	}
 
 	.research-card,
-	.project-card,
 	.person-card {
 		transition:
 			transform 160ms ease,
@@ -671,7 +680,6 @@
 	}
 
 	.research-card:hover,
-	.project-card:hover,
 	.person-card:hover {
 		transform: translateY(-3px);
 		border-color: rgba(23, 110, 114, 0.45);
@@ -791,47 +799,11 @@
 		font-size: 0.82rem;
 	}
 
-	.split,
 	.two-column {
 		display: grid;
 		grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
 		gap: clamp(28px, 6vw, 84px);
 		align-items: start;
-	}
-
-	.sticky-heading {
-		position: sticky;
-		top: 110px;
-	}
-
-	.project-list {
-		display: grid;
-		gap: 14px;
-	}
-
-	.project-card {
-		display: grid;
-		grid-template-columns: 72px 1fr;
-		gap: 20px;
-		padding: 24px;
-	}
-
-	.project-media {
-		position: relative;
-		display: grid;
-		width: 72px;
-		height: 72px;
-		place-items: center;
-		overflow: hidden;
-		border-radius: 12px;
-		background: var(--noise), rgba(255, 255, 255, 0.32);
-		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-	}
-
-	.project-index {
-		color: var(--clay);
-		font-size: 1.6rem;
-		font-weight: 900;
 	}
 
 	.tag-list {
@@ -850,13 +822,6 @@
 		background: var(--noise), rgba(255, 255, 255, 0.32);
 		color: var(--muted);
 		font-size: 0.8rem;
-	}
-
-	.inline-link {
-		display: inline-flex;
-		margin-top: 18px;
-		color: var(--teal);
-		font-weight: 900;
 	}
 
 	.person-card {
@@ -1079,6 +1044,13 @@
 		font-weight: 900;
 	}
 
+	/* A larger tap area for the small DOI links, without moving them. */
+	.publication a {
+		display: inline-block;
+		padding: 8px 6px;
+		margin: -8px -6px;
+	}
+
 	.publication-link {
 		display: inline-flex;
 		margin-top: 26px;
@@ -1253,7 +1225,6 @@
 	}
 
 	@media (max-width: 980px) {
-		.split,
 		.two-column {
 			grid-template-columns: 1fr;
 		}
@@ -1275,10 +1246,6 @@
 		.visitors-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-
-		.sticky-heading {
-			position: static;
-		}
 	}
 
 	@media (max-width: 640px) {
@@ -1287,7 +1254,9 @@
 		}
 
 		h1 {
-			font-size: clamp(2.7rem, 17vw, 4.5rem);
+			/* 12vw keeps the longest word ("Nanochemistry") inside a 320-640 px wide screen. */
+			font-size: clamp(2.2rem, 12vw, 4.5rem);
+			overflow-wrap: break-word;
 		}
 
 		.hero-actions,
@@ -1316,7 +1285,6 @@
 			border-bottom: 1px solid var(--line);
 		}
 
-		.project-card,
 		.publication {
 			grid-template-columns: 1fr;
 		}

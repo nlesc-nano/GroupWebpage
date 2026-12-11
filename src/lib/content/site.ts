@@ -1,9 +1,13 @@
+import type { AssetPath } from '$app/types';
+
+// Image paths are files in static/ (no leading slash); the type check fails if one is missing.
+
 export type ResearchArea = {
 	title: string;
 	kicker: string;
 	description: string;
 	methods: string[];
-	image?: string;
+	image?: AssetPath;
 	question?: string;
 	status?: string;
 };
@@ -23,7 +27,7 @@ export type Person = {
 	role: string;
 	focus: string;
 	currentPosition?: string;
-	photo?: string;
+	photo?: AssetPath;
 	website?: string;
 	period?: string;
 };
@@ -35,7 +39,7 @@ export type ProfileLink = {
 
 export type Logo = {
 	name: string;
-	src: string;
+	src: AssetPath;
 	alt: string;
 	href?: string;
 };
@@ -46,7 +50,7 @@ export type SoftwareResource = {
 	link: string;
 	linkLabel: string;
 	tags: string[];
-	logo?: string;
+	logo?: AssetPath;
 };
 
 export type NewsItem = {
@@ -58,7 +62,7 @@ export type NewsItem = {
 export const group = {
 	name: 'Computational and Predictive Nanochemistry Group',
 	shortName: 'InfanteLab',
-	logo: '/logos/infantelab-header.png',
+	logo: 'logos/infantelab-header.webp' as const satisfies AssetPath,
 	tagline:
 		'We develop computational methods, artificial intelligence, and open software to understand and accelerate the discovery of colloidal quantum dots, bridging atomistic simulations with data-driven materials design.',
 	pi: 'Prof. Ivan Infante',
@@ -72,7 +76,10 @@ export const group = {
 		'InfanteLab develops computational nanochemistry, artificial intelligence, and digital platforms for realistic colloidal quantum dots and semiconductor nanocrystals.',
 	heroNote:
 		'We welcome collaborations across theory, simulation, synthesis, spectroscopy, device physics, and data-driven materials discovery.',
-	heroImage: '/figures/hero-qd.png'
+	heroImage: 'figures/hero-qd.webp' as const satisfies AssetPath,
+	heroImageAlt:
+		'A CdSe quantum dot with chloride ligands and the two lobes of a model orbital, ray-traced in Kristyx',
+	heroCredit: { label: 'Rendered with Kristyx', href: 'https://kristyx.pages.dev/' }
 };
 
 // Formbricks setup for the collaboration contact form (Settings -> Workspace for
@@ -91,13 +98,13 @@ export const contactForm = {
 export const logos: Logo[] = [
 	{
 		name: 'BCMaterials',
-		src: '/logos/bcmaterials-logo.png',
+		src: 'logos/bcmaterials-logo.webp',
 		alt: 'BCMaterials logo',
 		href: 'https://www.bcmaterials.net/en/research/research-lines/computational-materials-science'
 	},
 	{
 		name: 'Ikerbasque',
-		src: '/logos/ikerbasque-logo.png',
+		src: 'logos/ikerbasque-logo.webp',
 		alt: 'Ikerbasque logo',
 		href: 'https://www.ikerbasque.net/en/ivan-infante'
 	}
@@ -111,7 +118,7 @@ export const researchAreas: ResearchArea[] = [
 		description:
 			'We develop next-generation AI methodologies—active learning, universal machine-learning force fields, and digital-twin concepts—that extend realistic quantum-dot simulations to experimentally relevant sizes and time scales, accelerating discovery for optoelectronics, sensing, photocatalysis, and quantum technologies.',
 		methods: ['Machine Learning Force Fields', 'Active Learning', 'Digital Twins'],
-		image: '/figures/direction-ai.png',
+		image: 'figures/direction-ai.webp',
 		status: 'Active'
 	},
 	{
@@ -121,7 +128,7 @@ export const researchAreas: ResearchArea[] = [
 		description:
 			'The surface ultimately determines colloidal quantum-dot performance. We connect ligand binding, oxidation, surface reconstruction, and under-coordinated sites with charge localization, non-radiative losses, and photoluminescence efficiency across II-VI, III-V, IV-VI, and halide perovskite nanocrystals.',
 		methods: ['Surface Chemistry', 'Trap States', 'Photoluminescence'],
-		image: '/figures/direction-surfaces.png',
+		image: 'figures/direction-surfaces.webp',
 		status: 'Active'
 	},
 	{
@@ -131,7 +138,7 @@ export const researchAreas: ResearchArea[] = [
 		description:
 			'We investigate how composition, morphology, strain, core/shell interfaces, and ligand environments control carrier confinement and excited-state properties. Atomistic models bridge finite size, crystal structure, and electronic structure to experiment-facing heterostructure design.',
 		methods: ['Core/Shell QDs', 'Heterostructures', 'Excited States'],
-		image: '/figures/direction-coreshell.png',
+		image: 'figures/direction-coreshell.webp',
 		status: 'Active'
 	},
 	{
@@ -141,7 +148,7 @@ export const researchAreas: ResearchArea[] = [
 		description:
 			'We develop open-source software spanning atomistic model generation, electronic-structure analysis, machine-learning training, and cloud digital platforms—so computational nanochemistry stays reproducible, accessible, and ready to connect with experiment.',
 		methods: ['Open Source', 'Workflows', 'Digital Platforms'],
-		image: '/figures/direction-software.png',
+		image: 'figures/direction-software.webp',
 		status: 'Active'
 	}
 ];
@@ -186,44 +193,44 @@ export const people: Person[] = [
 		name: 'Prof. Ivan Infante',
 		role: 'Principal Investigator',
 		focus: 'Ikerbasque Research Professor at BCMaterials',
-		photo: '/photos/ivan-infante.jpg'
+		photo: 'photos/ivan-infante.webp'
 	},
 	{
 		name: 'Zain Ul Abideen',
 		role: 'PhD student',
 		focus: 'Developer of the Orchestr.AI platform',
-		photo: '/photos/zain-ul-abideen.jpg',
+		photo: 'photos/zain-ul-abideen.webp',
 		website: 'https://zainulabideen.dev/'
 	},
 	{
 		name: 'Abdessamad El Adel',
 		role: 'PhD student',
 		focus: 'Atomistic large-scale simulations of quantum dots',
-		photo: '/photos/abdessamad-el-adel.jpg'
+		photo: 'photos/abdessamad-el-adel.webp'
 	},
 	{
 		name: 'Shehla Gul',
 		role: 'PhD student',
 		focus: 'Electronic structure of quantum dots',
-		photo: '/photos/shehla-gul.jpg'
+		photo: 'photos/shehla-gul.webp'
 	},
 	{
 		name: 'Masuma Suleymanova',
 		role: 'PhD student',
 		focus: 'MLFF and active learning of CdSe quantum dots',
-		photo: '/photos/masuma-suleymanova.jpg'
+		photo: 'photos/masuma-suleymanova.webp'
 	},
 	{
 		name: 'Muhammad Usman',
 		role: 'PhD student',
 		focus: 'MLFF and universal ML models of quantum dots',
-		photo: '/photos/uxman-mohammed.jpg'
+		photo: 'photos/uxman-mohammed.webp'
 	},
 	{
 		name: 'Camilo Rodriguez Quintero',
 		role: 'PhD student',
 		focus: 'Developing ML models for reactive quantum dots',
-		photo: '/photos/camilo-rodriguez-quintero.jpg'
+		photo: 'photos/camilo-rodriguez-quintero.webp'
 	}
 ];
 
@@ -232,34 +239,34 @@ export const alumni: Person[] = [
 		name: 'Vikas Kumar',
 		role: 'Postdoc',
 		focus: 'ML force fields development for low bandgap materials',
-		photo: '/photos/vikas-kumar.jpg'
+		photo: 'photos/vikas-kumar.webp'
 	},
 	{
 		name: 'Jordi Llusar',
 		role: 'Postdoc',
 		focus: 'Electronic structure and surface traps of core-only and core-shell quantum dots',
-		photo: '/photos/jordi-llusar.jpg',
+		photo: 'photos/jordi-llusar.webp',
 		currentPosition: 'Technologist @ Italian Institute of Technology (IIT)'
 	},
 	{
 		name: 'Mario Fernandez-Pendas',
 		role: 'Postdoc',
 		focus: 'Developer of the Orchestr.AI platform',
-		photo: '/photos/mario-fernandez-pendas.jpg',
+		photo: 'photos/mario-fernandez-pendas.webp',
 		currentPosition: 'Assistant Professor @ University of Basque Country(UPV/EHU)'
 	},
 	{
 		name: 'Roberta Pascazio',
 		role: 'PhD student',
 		focus: 'Atomistic large-scale simulations of quantum dots',
-		photo: '/photos/roberta-pascazio.jpg',
+		photo: 'photos/roberta-pascazio.webp',
 		currentPosition: 'Postdoc @ University of California, Berkeley'
 	},
 	{
 		name: 'Juliette Zito',
 		role: 'PhD student',
 		focus: 'Electronic structure of quantum dots',
-		photo: '/photos/juliette-zito.jpg',
+		photo: 'photos/juliette-zito.webp',
 		currentPosition: 'Postdoc @ University of Antwerp'
 	},
 	{
@@ -277,7 +284,7 @@ export const alumni: Person[] = [
 		name: 'Stephanie ten Brinck',
 		role: 'PhD student',
 		focus: 'Electronic structure of quantum dots',
-		photo: '/photos/stephanie-ten-brinck.jpg'
+		photo: 'photos/stephanie-ten-brinck.webp'
 	}
 ];
 
@@ -353,6 +360,12 @@ export const profiles: ProfileLink[] = [
 
 export const news: NewsItem[] = [
 	{
+		date: 'Nov 2026',
+		title: 'Kristyx 1.6.0 released',
+		description:
+			'Kristyx, our free viewer and builder for molecules, nanocrystals, and quantum-chemistry results, is available for Windows, macOS, and Linux at kristyx.pages.dev.'
+	},
+	{
 		date: 'Jul 2026',
 		title: 'InfanteLab research website launched',
 		description:
@@ -380,7 +393,16 @@ export const software: SoftwareResource[] = [
 		link: 'https://www.quantumdotspace.org',
 		linkLabel: 'Open platform',
 		tags: ['Cloud platform', 'First-principles workflows', 'AI design'],
-		logo: '/logos/quantumdotspace-web.png'
+		logo: 'logos/quantumdotspace-web.webp'
+	},
+	{
+		name: 'Kristyx',
+		description:
+			'Free desktop viewer and builder for molecules, materials, nanocrystals, and quantum-chemistry results, for Windows, macOS, and Linux. It reads CP2K, VASP, Gaussian, ORCA, and many other outputs, shows charges, orbitals, and forces, builds quantum dots with QD Builder, computes MACE energies interactively, and ray-traces publication figures.',
+		link: 'https://kristyx.pages.dev/',
+		linkLabel: 'Website and download',
+		tags: ['Viewer and builder', 'Quantum-chemistry results', 'QD Builder', 'MACE', 'Ray tracing'],
+		logo: 'logos/kristyx-web.webp'
 	},
 	{
 		name: 'Orchestr.AI',
@@ -389,7 +411,7 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/Orchestr.AI',
 		linkLabel: 'GitHub repository',
 		tags: ['SchNet / PaiNN', 'NequIP / Allegro', 'MACE', 'SLURM workflows'],
-		logo: '/logos/orchestrai-web.png'
+		logo: 'logos/orchestrai-web.webp'
 	},
 	{
 		name: 'QD Builder',
@@ -398,7 +420,7 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/QD_Builder',
 		linkLabel: 'GitHub repository',
 		tags: ['Wulff cuts', 'Core-shell QDs', 'Janus structures', 'Ligand passivation'],
-		logo: '/logos/qd-builder-web.png'
+		logo: 'logos/qd-builder-web.webp'
 	},
 	{
 		name: 'QDEX',
@@ -407,7 +429,7 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/QDEX',
 		linkLabel: 'GitHub repository',
 		tags: ['Optical transitions', 'Excitons', 'Transition dipoles'],
-		logo: '/logos/minibse-web.png'
+		logo: 'logos/minibse-web.webp'
 	},
 	{
 		name: 'auto-FOX',
@@ -416,7 +438,7 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/auto-FOX',
 		linkLabel: 'GitHub repository',
 		tags: ['PES analysis', 'RDF / ADF', 'Shell descriptors', 'Force-field optimization'],
-		logo: '/logos/auto-fox-web.png'
+		logo: 'logos/auto-fox-web.webp'
 	},
 	{
 		name: 'miniCAT',
@@ -425,6 +447,6 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/miniCAT',
 		linkLabel: 'GitHub repository',
 		tags: ['SMILES ligands', 'RDKit', 'Multi-pass passivation', 'Surface anchoring'],
-		logo: '/logos/mini-cat-web.png'
+		logo: 'logos/mini-cat-web.webp'
 	}
 ];

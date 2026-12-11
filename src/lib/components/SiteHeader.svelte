@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve, asset } from '$app/paths';
-	import { group, logos } from '$lib/content/site';
+	import { group, logos } from '#lib/content/site.ts';
 
 	let { currentPage = 'home' }: { currentPage?: 'home' | 'publications' } = $props();
 	let menuOpen = $state(false);
@@ -10,7 +10,7 @@
 		{ href: `${home}#research`, label: 'Research' },
 		{ href: `${home}#software`, label: 'Software' },
 		{ href: `${home}#people`, label: 'People' },
-		{ href: resolve('/publications/'), label: 'Publications', page: 'publications' },
+		{ href: resolve('publications/'), label: 'Publications', page: 'publications' },
 		{ href: `${home}#contact`, label: 'Contact' }
 	];
 
@@ -23,7 +23,7 @@
 
 <header class="site-header">
 	<a class="brand" href={resolve("/")} aria-label="{group.name} home" onclick={closeMenu}>
-		<img class="brand-logo" src={asset(group.logo)} alt="" width="813" height="197" />
+		<img class="brand-logo" src={asset(group.logo)} alt="" width="611" height="148" />
 	</a>
 
 	<button
@@ -188,6 +188,26 @@
 
 	.menu-toggle[aria-expanded='true'] span:last-child {
 		transform: translateY(-6px) rotate(-45deg);
+	}
+
+	/* Laptop and tablet widths: a little tighter, so the menu stays on one line. */
+	@media (min-width: 981px) and (max-width: 1120px) {
+		.site-header,
+		.header-panel {
+			gap: 16px;
+		}
+
+		nav {
+			gap: 8px 12px;
+		}
+
+		.header-logos img {
+			max-width: 120px;
+		}
+
+		.brand-logo {
+			height: 64px;
+		}
 	}
 
 	@media (max-width: 980px) {

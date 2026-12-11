@@ -1,19 +1,23 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
-	import { env } from '$env/dynamic/public';
-	import { group, profiles } from '$lib/content/site';
+	import { PUBLIC_SITE_URL } from '$app/env/public';
+	import { group, profiles } from '#lib/content/site.ts';
 	import '../app.css';
 
 	let { children } = $props();
 
 	const description =
 		'InfanteLab develops computational nanochemistry, machine learning, atomistic simulation, and open scientific software for colloidal quantum dots.';
-	const siteUrl = env.PUBLIC_SITE_URL?.replace(/\/$/, '');
+	const siteUrl = PUBLIC_SITE_URL;
+	// A page can set its own title and description by returning `meta` from its load function.
+	const title = $derived(page.data.meta?.title ?? group.name);
+	const pageDescription = $derived(page.data.meta?.description ?? description);
 	const canonicalUrl = $derived(siteUrl ? `${siteUrl}${page.url.pathname}` : undefined);
-	const socialImage = siteUrl
-		? `${siteUrl}/logos/infantelab-social.png`
-		: asset('/logos/infantelab-social.png');
+	// Link previews (LinkedIn, X, Slack...) need an absolute address and an opaque 1200 x 630 image.
+	const socialImage = siteUrl ? `${siteUrl}/social-card.jpg` : asset('social-card.jpg');
+	const socialImageAlt =
+		'InfanteLab: the Computational and Predictive Nanochemistry Group, with a CdSe quantum dot rendered in Kristyx';
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'ResearchOrganization',
@@ -41,24 +45,32 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" type="image/png" href={asset('/logos/infantelab-favicon.png')} />
-	<link rel="apple-touch-icon" href={asset('/logos/infantelab-favicon.png')} />
+	<title>{title}</title>
+	<link rel="icon" type="image/png" href={asset('logos/infantelab-favicon.png')} />
+	<link rel="apple-touch-icon" href={asset('logos/infantelab-favicon.png')} />
 	{#if canonicalUrl}
 		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:url" content={canonicalUrl} />
 	{/if}
-	<meta name="description" content={description} />
+	<meta name="description" content={pageDescription} />
 	<meta name="theme-color" content="#f7f6f1" />
 	<meta name="robots" content="index, follow" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={group.shortName} />
-	<meta property="og:title" content={group.name} />
-	<meta property="og:description" content={description} />
+	<meta property="og:locale" content="en_GB" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={pageDescription} />
 	<meta property="og:image" content={socialImage} />
-	<meta property="og:image:alt" content="InfanteLab molecular nanostructure logo" />
+	<meta property="og:image:secure_url" content={socialImage} />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={socialImageAlt} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={group.name} />
-	<meta name="twitter:description" content={description} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={pageDescription} />
 	<meta name="twitter:image" content={socialImage} />
+	<meta name="twitter:image:alt" content={socialImageAlt} />
 	{@html structuredDataMarkup}
 </svelte:head>
 

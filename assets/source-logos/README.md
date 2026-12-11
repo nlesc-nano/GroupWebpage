@@ -1,5 +1,5 @@
 # Source logo artwork
 
-This directory keeps the original high-resolution logo files used to generate web-ready assets.
-Run `npm run assets:build` after replacing a source file. Generated, optimized images are written
-to `static/logos/` and are the files referenced by the website.
+Original logo files: the software logos, the BCMaterials and Ikerbasque logos, the InfanteLab header
+logo and browser-tab icon, and the Kristyx logo. `npm run assets:build` (scripts/build-images.mjs)
+writes the web versions to `static/logos/`. The website only uses those.

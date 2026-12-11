@@ -1,29 +1,6 @@
-# Member photos
+# Member photos (generated)
 
-Drop member photos here using the exact filenames below. They render as round
-avatars on the home page. Until a file exists, the card shows the member's
-initials instead of a broken image, so you can add them one at a time.
-
-Square images work best (they are cropped to a circle). ~400×400px is plenty.
-
-## Current members
-- ivan-infante.jpg
-- vikas-kumar.jpg
-- zain-ul-abideen.jpg
-- abdessamad-el-adel.jpg
-- shehla-gul.jpg
-- masuma-suleymanova.jpg
-- uxman-mohammed.jpg
-- camilo-rodriguez-quintero.jpg
-
-## Alumni
-- jordi-llusar.jpg
-- mario-fernandez-pendas.jpg
-- roberta-pascazio.jpg
-- juliette-zito.jpg
-- francesco-zaccaria.jpg
-- urko-petralanda.jpg
-- stephanie-ten-brinck.jpg
-
-To change a filename, edit the matching `photo:` path in
-`src/lib/content/site.ts`.
+The `.webp` files here are made by `npm run assets:build` from the originals in `assets/photos/`.
+Do not edit or add files here by hand: put the original in `assets/photos/`, add it to
+`scripts/build-images.mjs`, run the command, and set `photo: 'photos/<name>.webp'` in
+`src/lib/content/site.ts`. See the "Images" section of the main README.

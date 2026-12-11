@@ -1,14 +1,5 @@
-# Public web logos
+# Logos (generated)
 
-This directory contains optimized images served directly by the website. The original
-high-resolution artwork lives in `assets/source-logos/`.
-
-Do not overwrite generated `*-web.png` or `infantelab-*.png` files manually. Replace the matching
-source artwork and run:
-
-```sh
-npm run assets:build
-```
-
-BCMaterials and Ikerbasque affiliation logos are currently maintained directly in this directory
-because they are already reasonably sized.
+The files here are made by `npm run assets:build` from the originals in `assets/source-logos/`
+(software logos, affiliation logos, the InfanteLab header logo and the browser-tab icon).
+Do not edit them by hand: replace the original, run the command, and commit both.
