@@ -206,7 +206,8 @@ export const people: Person[] = [
 		name: 'Abdessamad El Adel',
 		role: 'PhD student',
 		focus: 'Atomistic large-scale simulations of quantum dots',
-		photo: 'photos/abdessamad-el-adel.webp'
+		photo: 'photos/abdessamad-el-adel.webp',
+		website: 'https://samad-2na.pages.dev/'
 	},
 	{
 		name: 'Shehla Gul',
