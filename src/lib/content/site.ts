@@ -429,7 +429,7 @@ export const software: SoftwareResource[] = [
 		link: 'https://github.com/nlesc-nano/QDEX',
 		linkLabel: 'GitHub repository',
 		tags: ['Optical transitions', 'Excitons', 'Transition dipoles'],
-		logo: 'logos/minibse-web.webp'
+		logo: 'logos/qdex-web.webp'
 	},
 	{
 		name: 'auto-FOX',

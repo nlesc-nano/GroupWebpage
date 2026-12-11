@@ -52,8 +52,8 @@ const images = [
 		quality: 86
 	},
 
-	// Software logos: shown at 54 px.
-	...['quantumdotspace', 'kristyx', 'orchestrai', 'qd-builder', 'minibse', 'auto-fox', 'mini-cat'].map(
+	// Software logos: shown at 54 px. qdex.png is rendered from qdex.svg with Inkscape (see assets/source-logos/README.md).
+	...['quantumdotspace', 'kristyx', 'orchestrai', 'qd-builder', 'qdex', 'auto-fox', 'mini-cat'].map(
 		(name) => ({
 			source: `assets/source-logos/${name}.png`,
 			output: `static/logos/${name}-web.webp`,
