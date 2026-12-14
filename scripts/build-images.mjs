@@ -43,12 +43,20 @@ const images = [
 		height: 720
 	})),
 
-	// Home page hero: a CdSe quantum dot rendered in Kristyx, shown up to 520 px tall.
+	// Home page hero: a CdSe quantum dot with oleate and oleylammonium, rendered in Kristyx (OptiX), shown up to 520 px tall.
 	{
 		source: 'assets/figures/hero-qd-kristyx.png',
 		output: 'static/figures/hero-qd.webp',
 		width: 1000,
 		height: 1000,
+		quality: 86
+	},
+	// The same at 560 px, for screens that are not high-density (the page picks it with srcset).
+	{
+		source: 'assets/figures/hero-qd-kristyx.png',
+		output: 'static/figures/hero-qd-560.webp',
+		width: 560,
+		height: 560,
 		quality: 86
 	},
 

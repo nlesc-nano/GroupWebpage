@@ -75,9 +75,11 @@
 			<figure class="hero-visual reveal" use:reveal>
 				<img
 					src={asset(group.heroImage)}
+					srcset="{asset(group.heroImageSmall)} 553w, {asset(group.heroImage)} 987w"
+					sizes="(max-width: 600px) 92vw, 520px"
 					alt={group.heroImageAlt}
-					width="879"
-					height="846"
+					width="987"
+					height="1000"
 					loading="eager"
 					fetchpriority="high"
 					decoding="async"
