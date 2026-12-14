@@ -3,6 +3,9 @@
 	import { page } from '$app/state';
 	import { PUBLIC_SITE_URL } from '$app/env/public';
 	import { group, profiles } from '#lib/content/site.ts';
+	import '@fontsource-variable/atkinson-hyperlegible-next';
+	import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+	import '@fontsource-variable/atkinson-hyperlegible-mono';
 	import '../app.css';
 
 	let { children } = $props();
@@ -53,7 +56,7 @@
 		<meta property="og:url" content={canonicalUrl} />
 	{/if}
 	<meta name="description" content={pageDescription} />
-	<meta name="theme-color" content="#f7f6f1" />
+	<meta name="theme-color" content="#f6f7f8" />
 	<meta name="robots" content="index, follow" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={group.shortName} />
@@ -74,22 +77,5 @@
 	{@html structuredDataMarkup}
 </svelte:head>
 
-<div class="site-backdrop" aria-hidden="true"></div>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 {@render children()}
-
-<style>
-	.site-backdrop {
-		position: fixed;
-		inset: 0;
-		z-index: -1;
-		background-color: #eae8de;
-		background-image:
-			radial-gradient(120% 100% at 0% -10%, rgba(88, 130, 98, 0.55), transparent 60%),
-			radial-gradient(110% 95% at 105% 0%, rgba(23, 110, 114, 0.48), transparent 58%),
-			radial-gradient(130% 110% at 50% 55%, rgba(224, 178, 90, 0.4), transparent 65%),
-			radial-gradient(110% 95% at -5% 105%, rgba(201, 154, 63, 0.42), transparent 58%),
-			radial-gradient(120% 100% at 105% 105%, rgba(187, 111, 79, 0.5), transparent 60%);
-		pointer-events: none;
-	}
-</style>

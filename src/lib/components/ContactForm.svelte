@@ -102,14 +102,16 @@
 <style>
 	.contact-form {
 		display: grid;
-		gap: 16px;
-		margin-top: 30px;
+		gap: 18px;
+		padding: clamp(24px, 3vw, 36px);
+		border: 1px solid var(--rule);
+		background: var(--paper);
 	}
 
 	.form-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 16px;
+		gap: 18px;
 	}
 
 	.trap {
@@ -123,84 +125,88 @@
 	label {
 		display: grid;
 		gap: 6px;
-		font-size: 0.86rem;
+		color: var(--ink-2);
+		font-size: var(--small);
 		font-weight: 700;
-		color: var(--muted);
 	}
 
 	input,
 	textarea {
-		border: 1px solid var(--line);
-		border-radius: 10px;
-		padding: 11px 13px;
-		background: rgba(255, 255, 255, 0.75);
-		font: inherit;
+		width: 100%;
+		min-height: 48px;
+		border: 1px solid var(--rule-2);
+		border-radius: 2px;
+		padding: 11px 14px;
+		background: var(--white);
 		color: var(--ink);
+		font-size: 1.0625rem;
+		font-weight: 400;
 		resize: vertical;
+		transition: border-color 160ms var(--ease-out);
+	}
+
+	input:hover,
+	textarea:hover {
+		border-color: var(--ink-3);
 	}
 
 	input:focus-visible,
 	textarea:focus-visible {
-		outline: 2px solid color-mix(in srgb, var(--teal) 45%, transparent);
-		outline-offset: 2px;
+		border-color: var(--ink);
+		outline: 2px solid var(--ring);
+		outline-offset: 1px;
 	}
 
 	.submit-button {
-		justify-self: center;
-		width: 100%;
-		max-width: 340px;
-		margin-top: 10px;
+		justify-self: start;
+		min-width: 220px;
+		min-height: 52px;
+		margin-top: 6px;
 		border: none;
-		border-radius: 999px;
+		border-radius: 2px;
+		padding: 0 28px;
 		background: var(--ink);
-		padding: 17px 32px;
-		color: white;
-		font-size: 1.1rem;
-		font-weight: 800;
-		letter-spacing: 0.01em;
+		color: var(--white);
+		font-size: 1.0625rem;
+		font-weight: 700;
 		cursor: pointer;
-		box-shadow: 0 16px 32px -16px rgba(23, 32, 28, 0.55);
-		transition:
-			transform 160ms ease,
-			box-shadow 160ms ease,
-			background 160ms ease;
+		transition: background-color 180ms var(--ease-out);
 	}
 
 	.submit-button:hover:not(:disabled) {
-		background: var(--teal);
-		transform: translateY(-2px);
-		box-shadow: 0 20px 36px -14px rgba(23, 110, 114, 0.55);
-	}
-
-	.submit-button:focus-visible {
-		outline: 3px solid color-mix(in srgb, var(--teal) 45%, transparent);
-		outline-offset: 4px;
+		background: #2b3137;
 	}
 
 	.submit-button:disabled {
-		opacity: 0.65;
-		cursor: not-allowed;
-		transform: none;
+		opacity: 0.6;
+		cursor: progress;
 	}
 
 	.form-status {
 		margin: 0;
-		font-size: 0.9rem;
+		padding: 12px 14px;
+		border: 1px solid var(--rule);
+		background: var(--white);
+		font-size: var(--small);
 		font-weight: 700;
-		text-align: center;
 	}
 
 	.form-status.success {
-		color: var(--teal);
+		color: var(--ink);
 	}
 
 	.form-status.error {
-		color: var(--clay);
+		border-color: var(--signal-ink);
+		color: var(--signal-ink);
 	}
 
 	@media (max-width: 640px) {
 		.form-row {
 			grid-template-columns: 1fr;
+		}
+
+		.submit-button {
+			width: 100%;
 		}
 	}
 </style>

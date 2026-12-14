@@ -8,6 +8,8 @@ export type ResearchArea = {
 	description: string;
 	methods: string[];
 	image?: AssetPath;
+	// 'fill' for a figure with its own background, 'specimen' for a cut-out on a transparent background.
+	imageFit?: 'fill' | 'specimen';
 	question?: string;
 	status?: string;
 };
@@ -121,6 +123,7 @@ export const researchAreas: ResearchArea[] = [
 			'We develop next-generation AI methodologies—active learning, universal machine-learning force fields, and digital-twin concepts—that extend realistic quantum-dot simulations to experimentally relevant sizes and time scales, accelerating discovery for optoelectronics, sensing, photocatalysis, and quantum technologies.',
 		methods: ['Machine Learning Force Fields', 'Active Learning', 'Digital Twins'],
 		image: 'figures/direction-ai.webp',
+		imageFit: 'fill',
 		status: 'Active'
 	},
 	{
@@ -131,6 +134,7 @@ export const researchAreas: ResearchArea[] = [
 			'The surface ultimately determines colloidal quantum-dot performance. We connect ligand binding, oxidation, surface reconstruction, and under-coordinated sites with charge localization, non-radiative losses, and photoluminescence efficiency across II-VI, III-V, IV-VI, and halide perovskite nanocrystals.',
 		methods: ['Surface Chemistry', 'Trap States', 'Photoluminescence'],
 		image: 'figures/direction-surfaces.webp',
+		imageFit: 'specimen',
 		status: 'Active'
 	},
 	{
@@ -141,6 +145,7 @@ export const researchAreas: ResearchArea[] = [
 			'We investigate how composition, morphology, strain, core/shell interfaces, and ligand environments control carrier confinement and excited-state properties. Atomistic models bridge finite size, crystal structure, and electronic structure to experiment-facing heterostructure design.',
 		methods: ['Core/Shell QDs', 'Heterostructures', 'Excited States'],
 		image: 'figures/direction-coreshell.webp',
+		imageFit: 'specimen',
 		status: 'Active'
 	},
 	{
@@ -151,6 +156,7 @@ export const researchAreas: ResearchArea[] = [
 			'We develop open-source software spanning atomistic model generation, electronic-structure analysis, machine-learning training, and cloud digital platforms—so computational nanochemistry stays reproducible, accessible, and ready to connect with experiment.',
 		methods: ['Open Source', 'Workflows', 'Digital Platforms'],
 		image: 'figures/direction-software.webp',
+		imageFit: 'fill',
 		status: 'Active'
 	}
 ];
