@@ -386,6 +386,28 @@ img {
 	}
 }
 
+/* Heading lines rise out of these masks; the padding keeps ascenders and descenders unclipped. */
+.split-line-mask {
+	padding-block: 0.1em;
+	margin-block: -0.1em;
+}
+
+/* Page to page: the new page covers the old one at once and settles 22 px upward (the offset sits
+   under the header, which holds still); no crossfade, so two pages never show through each other. */
+::view-transition-old(root) {
+	animation: none;
+}
+
+::view-transition-new(root) {
+	animation: page-enter 460ms var(--ease-out) both;
+}
+
+@keyframes page-enter {
+	from {
+		transform: translateY(22px);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

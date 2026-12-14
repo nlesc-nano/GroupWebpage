@@ -127,7 +127,7 @@ components:
 
 Every section is a specimen under the beam: lettered, measured and captioned. Reading happens on cool paper in near-black ink. Specimens (the hero render, the research figures, the portraits) sit in dark imaging fields with faint 1 px lattice fringes. Each field carries a data strip along its top edge, with identity on the left and measured state on the right, so the page reads like a stack of instrument plates rather than a run of marketing cards.
 
-The system is flat, hairline-ruled and quiet. Structure comes from 1 px rules, a left label rail and ink top-rules on lists and tables, not from cards, shadows or radius. One colour is alive: the logo orange marks only the thing that is live at this moment. Motion has one authored moment, beam focus on the hero, and nothing loops.
+The system is flat, hairline-ruled and quiet. Structure comes from 1 px rules, a left label rail and ink top-rules on lists and tables, not from cards, shadows or radius. One colour is alive: the logo orange marks only the thing that is live at this moment. Motion makes the specimen alive and keeps everything else quiet: the hero dot turns slowly as a ray-traced turntable you can drag, the research figure stays pinned and changes plate by plate as you read, and text arrives once, then holds still.
 
 The system rejects the category default (navy header, hero over a row of rounded cards) and the previous frosted glass over warm gradient blobs.
 
@@ -258,6 +258,18 @@ A definition list opened by a 1 px ink rule, each row a label (Graphite, Label s
 ### Contact Sheet
 People as square fringed portrait wells (initials in On-Field Mist when no photo) above a role label, a name, and a focus line. Hover lifts brightness 1.06 and contrast 1.04. Former members and visitors use 64 px portrait wells in a ruled roster.
 
+## Motion
+
+One curve for arrivals, `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`; no bounce. Motion is opt-in: `app.html` adds `.motion` only when reduced motion is off, so without script or under `prefers-reduced-motion` the page is complete and still.
+
+- **Hero arrival (first load only).** Title words rise out of their line masks from first paint, 40 ms apart (750 ms each); strip, lede and buttons follow within 280 ms (700 ms each), so the headline has settled about 0.9 s after first paint. In parallel the specimen comes into focus (blur to sharp, beam converges, 1.5 s) and the strip hairline draws in. None of this runs under reduced motion.
+- **Specimen turntable (signature).** One 12 s turn of the same Kristyx dot, H.264 on black, shown with `mix-blend-mode: lighten` under a radial mask: 640 px (1.4 MB) from 700 px wide, 360 px (0.9 MB) below. It loads after the page is idle, fades in over the matching still, then plays; it pauses off screen and in background tabs. Drag scrubs (right turns forward), arrow keys step a 24th of a turn, and the "Drag to turn" hint lights orange while dragging. Skipped under reduced motion or Save-Data.
+- **Beam light.** On fine pointers a soft light follows the mouse across the dark hero field.
+- **Research stage.** From 980 px the figure is sticky beside the four studies; as each study crosses the middle of the viewport its plate wipes in top to bottom (clip-path, 1 s) behind an orange scan line, the a to d index and the study's left rule light orange. Under reduced motion the plates swap instantly and the pinned layout stays. On phones each plate sits inline and settles from a slight zoom as it scrolls.
+- **Scroll entrances (once).** Section headings rise line by line out of masks; intros rise 28 px; lists (software, people, papers, news, contact) cascade 34 px with at most 0.5 s of stagger; readouts count up from zero. Only content below the fold at setup is animated, and setup waits two frames after mount.
+- **Reading progress.** A 3 px orange line along the top edge of the header tracks scroll position.
+- **Page glide.** A click lights the destination in the header at once (no underline transition while a page change is under way). The header then holds still while the new page covers the old one in a single cut and settles 22 px upward under it (460 ms); there is no crossfade, so two pages never show through each other. After the first navigation pages skip their own arrival choreography, so the glide is the only arrival, and a section link from another page lands on its section without a smooth scroll.
+
 ## Do's and Don'ts
 
 ### Do:
@@ -266,7 +278,7 @@ People as square fringed portrait wells (initials in On-Field Mist when no photo
 - **Do** place section labels in the left rail with the 18 px rule, and light the rail rule and the header underline in orange for the current section.
 - **Do** open lists and tables with a 1 px ink rule and separate rows with 1 px hairlines.
 - **Do** state measurements as text in the strip ("CdSe core 3.7 nm"), with the value's derivation known.
-- **Do** keep motion to one authored moment per surface (hero beam focus: defocus to sharp, beam converges, hairline draws in) and one-time acquisitions on plates; under `prefers-reduced-motion` everything is static, and all content shows without JavaScript.
+- **Do** keep motion in service of the specimen and the reading order (see Motion): the turntable is the only thing that loops, every entrance plays once, and under `prefers-reduced-motion` the page is still: the turntable never loads, plates swap without the wipe, and all content shows without JavaScript.
 - **Do** use only real project assets in fields: research figures, portraits, logos, the Kristyx render with its credit.
 
 ### Don't:
@@ -276,4 +288,4 @@ People as square fringed portrait wells (initials in On-Field Mist when no photo
 - **Don't** put an eyebrow or kicker line above a heading or title; labels belong in the rail or the data strip.
 - **Don't** add scale bars to perspective renders; state the measured size instead.
 - **Don't** use radius over 4 px, glass, backdrop blur, card shadows, or rounded cards in a row.
-- **Don't** loop any animation.
+- **Don't** loop anything but the hero turntable, and never hide content that is already on screen in order to animate it back in.

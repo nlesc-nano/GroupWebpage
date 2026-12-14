@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { PUBLIC_SITE_URL } from '$app/env/public';
 	import { group, profiles } from '#lib/content/site.ts';
 	import '@fontsource-variable/atkinson-hyperlegible-next';
@@ -9,6 +10,29 @@
 	import '../app.css';
 
 	let { children } = $props();
+
+	// Moving between pages, the new page rises over the old one (header stays put). After the first
+	// navigation the pages skip their own arrival choreography: the glide is the arrival.
+	onNavigate((navigation) => {
+		if (navigation.from && navigation.from.url.pathname !== navigation.to?.url.pathname) {
+			document.documentElement.classList.add('navigated');
+			// Land on the linked section at once; the page glide is the movement.
+			document.documentElement.style.scrollBehavior = 'auto';
+		}
+		if (!document.startViewTransition) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
+
+	afterNavigate(() => {
+		document.documentElement.style.removeProperty('scroll-behavior');
+	});
 
 	const description =
 		'InfanteLab develops computational nanochemistry, machine learning, atomistic simulation, and open scientific software for colloidal quantum dots.';

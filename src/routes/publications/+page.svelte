@@ -1,6 +1,8 @@
 <script lang="ts">
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import { onMount } from 'svelte';
+	import { initMotion } from '#lib/motion/motion.ts';
 	import { group } from '#lib/content/site.ts';
 	import rawPublications from '#lib/content/publications.json';
 	import { formatVenue, type PublicationRecord } from '#lib/content/publicationTypes.ts';
@@ -18,6 +20,9 @@
 	const datedYears = publications.map((publication) => publication.year).filter((year): year is number => Boolean(year));
 	const yearSpan = datedYears.length ? `${Math.min(...datedYears)}–${Math.max(...datedYears)}` : '';
 
+	let main: HTMLElement;
+	onMount(() => initMotion(main));
+
 	function isIvan(author: string) {
 		return author.toLowerCase().includes('infante, ivan');
 	}
@@ -31,13 +36,13 @@
 
 <SiteHeader currentPage="publications" />
 
-<main id="main-content">
+<main id="main-content" bind:this={main}>
 	<section class="page-hero on-field" aria-labelledby="page-title">
 		<div class="hero-strip">
 			<span>Publication record</span>
 			<span class="data">{publications.length} records{#if yearSpan}{' · '}{yearSpan}{/if}</span>
 		</div>
-		<h1 id="page-title">Publications</h1>
+		<h1 id="page-title"><span class="word"><span>Publications</span></span></h1>
 		<p class="intro">
 			Ivan Infante's publication record, generated from his Scopus BibTeX export. Records are
 			grouped by year and sorted newest first.
@@ -69,11 +74,11 @@
 	<section class="publication-years" aria-label="All publications">
 		{#each groupedPublications as [year, yearPublications]}
 			<section class="year-group" aria-labelledby={`year-${year}`}>
-				<div class="year-heading">
+				<div class="year-heading" data-rise>
 					<h2 id={`year-${year}`} class="data">{year}</h2>
 					<span>{yearPublications.length} publications</span>
 				</div>
-				<ol class="publication-list">
+				<ol class="publication-list" data-stagger>
 					{#each yearPublications as publication}
 						{@const venue = formatVenue(publication)}
 						<li class="publication" class:highlighted={publication.highlighted}>
@@ -132,6 +137,58 @@
 	.hero-strip .data {
 		color: var(--on-field-2);
 	}
+
+	h1 .word {
+		display: inline-block;
+		overflow: hidden;
+		padding-bottom: 0.08em;
+		margin-bottom: -0.08em;
+		vertical-align: top;
+	}
+
+	h1 .word > span {
+		display: inline-block;
+	}
+
+	:global(.motion:not(.navigated)) h1 .word > span {
+		animation: word-rise 850ms var(--ease-out) both;
+	}
+
+	:global(.motion:not(.navigated)) .hero-strip > span,
+	:global(.motion:not(.navigated)) .intro,
+	:global(.motion:not(.navigated)) .caption > * {
+		animation: rise 800ms var(--ease-out) both;
+	}
+
+	:global(.motion:not(.navigated)) .hero-strip > span {
+		animation-delay: 120ms;
+	}
+
+	:global(.motion:not(.navigated)) .intro {
+		animation-delay: 200ms;
+	}
+
+	:global(.motion:not(.navigated)) .caption > :nth-child(1) {
+		animation-delay: 280ms;
+	}
+
+	:global(.motion:not(.navigated)) .caption > :nth-child(2) {
+		animation-delay: 340ms;
+	}
+
+	@keyframes word-rise {
+		from {
+			transform: translateY(105%);
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(22px);
+		}
+	}
+
 
 	h1 {
 		color: var(--on-field);

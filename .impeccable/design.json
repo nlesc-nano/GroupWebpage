@@ -496,7 +496,7 @@
   ],
   "narrative": {
     "northStar": "The Micrograph Plate",
-    "overview": "Every section is a specimen under the beam: lettered, measured and captioned. Reading happens on cool paper in near-black ink. Specimens (the hero render, the research figures, the portraits) sit in dark imaging fields with faint 1 px lattice fringes. Each field carries a data strip along its top edge, with identity on the left and measured state on the right, so the page reads like a stack of instrument plates rather than a run of marketing cards.\n\nThe system is flat, hairline-ruled and quiet. Structure comes from 1 px rules, a left label rail and ink top-rules on lists and tables, not from cards, shadows or radius. One colour is alive: the logo orange marks only the thing that is live at this moment. Motion has one authored moment, beam focus on the hero, and nothing loops.\n\nThe system rejects the category default (navy header, hero over a row of rounded cards) and the previous frosted glass over warm gradient blobs.",
+    "overview": "Every section is a specimen under the beam: lettered, measured and captioned. Reading happens on cool paper in near-black ink. Specimens (the hero render, the research figures, the portraits) sit in dark imaging fields with faint 1 px lattice fringes. Each field carries a data strip along its top edge, with identity on the left and measured state on the right, so the page reads like a stack of instrument plates rather than a run of marketing cards.\n\nThe system is flat, hairline-ruled and quiet. Structure comes from 1 px rules, a left label rail and ink top-rules on lists and tables, not from cards, shadows or radius. One colour is alive: the logo orange marks only the thing that is live at this moment. Motion makes the specimen alive and keeps everything else quiet: the hero dot turns slowly as a ray-traced turntable you can drag, the research figure stays pinned and changes plate by plate as you read, and text arrives once, then holds still.\n\nThe system rejects the category default (navy header, hero over a row of rounded cards) and the previous frosted glass over warm gradient blobs.",
     "keyCharacteristics": [
       "Paper for reading, dark imaging fields only for specimens.",
       "Data strips across the top of every field: sans identity left, mono measurement right.",
@@ -542,7 +542,7 @@
       "**Do** place section labels in the left rail with the 18 px rule, and light the rail rule and the header underline in orange for the current section.",
       "**Do** open lists and tables with a 1 px ink rule and separate rows with 1 px hairlines.",
       "**Do** state measurements as text in the strip (\"CdSe core 3.7 nm\"), with the value's derivation known.",
-      "**Do** keep motion to one authored moment per surface (hero beam focus: defocus to sharp, beam converges, hairline draws in) and one-time acquisitions on plates; under `prefers-reduced-motion` everything is static, and all content shows without JavaScript.",
+      "**Do** keep motion in service of the specimen and the reading order (see Motion): the turntable is the only thing that loops, every entrance plays once, and under `prefers-reduced-motion` the page is still: the turntable never loads, plates swap without the wipe, and all content shows without JavaScript.",
       "**Do** use only real project assets in fields: research figures, portraits, logos, the Kristyx render with its credit."
     ],
     "donts": [
@@ -552,7 +552,7 @@
       "**Don't** put an eyebrow or kicker line above a heading or title; labels belong in the rail or the data strip.",
       "**Don't** add scale bars to perspective renders; state the measured size instead.",
       "**Don't** use radius over 4 px, glass, backdrop blur, card shadows, or rounded cards in a row.",
-      "**Don't** loop any animation."
+      "**Don't** loop anything but the hero turntable, and never hide content that is already on screen in order to animate it back in."
     ]
   }
 }

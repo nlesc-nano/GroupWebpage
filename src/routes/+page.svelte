@@ -1,9 +1,12 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { resolve, asset } from '$app/paths';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import ContactForm from '#lib/components/ContactForm.svelte';
 	import { reveal } from '#lib/actions/reveal.ts';
+	import { initMotion, initResearchStage } from '#lib/motion/motion.ts';
+	import { beamLight, turntable } from '#lib/motion/specimen.ts';
 	import {
 		alumni,
 		group,
@@ -19,8 +22,11 @@
 
 	let { data } = $props();
 
-	// Measured from the rendered structure (993 Cd and Se atoms, volume-equivalent sphere).
-	// Non-breaking spaces keep each value with its unit when the line wraps on a phone.
+	let main: HTMLElement;
+	let studies: HTMLElement;
+
+	// The title is set word by word so each word can rise out of its own mask on arrival.
+	const titleWords = group.name.split(' ');
 	const panelLetters = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
 	// Photos and logos are dropped in later; hide the image if the file is not there yet
@@ -29,6 +35,15 @@
 		const image = event.currentTarget as HTMLImageElement;
 		image.style.display = 'none';
 	}
+
+	onMount(() => {
+		const stopStage = initResearchStage(studies);
+		const stopMotion = initMotion(main);
+		return () => {
+			stopMotion();
+			stopStage();
+		};
+	});
 
 	function initials(name: string) {
 		return name
@@ -50,9 +65,9 @@
 
 <SiteHeader />
 
-<main id="main-content">
+<main id="main-content" bind:this={main}>
 	<!-- The specimen: the group's name beside a real quantum dot in an imaging field. -->
-	<section class="hero on-field" aria-labelledby="hero-title">
+	<section class="hero on-field" aria-labelledby="hero-title" use:beamLight>
 		<div class="hero-strip">
 			<span>Computational molecular science</span>
 			<!-- Core size is the volume-equivalent diameter of the 993 Cd and Se atoms in the render. No Ø sign: the mono face slashes its zero, so it would read as "0". -->
@@ -60,7 +75,9 @@
 		</div>
 		<div class="hero-grid">
 			<div class="hero-copy">
-				<h1 id="hero-title">{group.name}</h1>
+				<h1 id="hero-title">
+					{#each titleWords as word, index}<span class="word"><span style={`--i: ${index}`}>{word}</span></span>{' '}{/each}
+				</h1>
 				<p class="lede">{group.tagline}</p>
 				<div class="hero-actions">
 					<a class="button solid" href="#research">Explore research</a>
@@ -68,19 +85,31 @@
 				</div>
 			</div>
 			{#if group.heroImage}
-				<figure class="specimen">
-					<div class="beam" aria-hidden="true"></div>
-					<img
+				<figure class="specimen" use:turntable>
+					<div class="specimen-media">
+						<div class="beam" aria-hidden="true"></div>
+						<img
 						src={asset(group.heroImage)}
-						srcset="{asset(group.heroImageSmall)} 553w, {asset(group.heroImage)} 987w, {asset(group.heroImageLarge)} 1382w"
+						srcset="{asset(group.heroImageSmall)} 560w, {asset(group.heroImage)} 1000w, {asset(group.heroImageLarge)} 1400w"
 						sizes="(max-width: 460px) 82vw, (max-width: 980px) 400px, (max-width: 1800px) 40vw, 720px"
 						alt={group.heroImageAlt}
-						width="987"
+						width="1000"
 						height="1000"
 						loading="eager"
 						fetchpriority="high"
 						decoding="async"
 					/>
+						<!-- The same dot, ray-traced in Kristyx through one full turn. Fetched after the page has loaded;
+						     its first frame is the still above, so the swap is invisible. -->
+						<video class="turntable" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1">
+							<source data-src={asset(group.heroTurntable.large)} type="video/mp4" media="(min-width: 700px)" />
+							<source data-src={asset(group.heroTurntable.small)} type="video/mp4" />
+						</video>
+					</div>
+					<p class="turn-hint data" id="turn-hint" aria-hidden="true">
+						<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2.5v3h-3" /></svg>
+						Drag to turn<span class="sr-only"> it, or use the left and right arrow keys</span>
+					</p>
 					<figcaption>
 						<a href={group.heroCredit.href} target="_blank" rel="noopener noreferrer">
 							{group.heroCredit.label}
@@ -113,19 +142,19 @@
 		<dl class="readouts" aria-label="Research positioning">
 			<div>
 				<dt>Research directions</dt>
-				<dd class="data">{researchAreas.length}</dd>
+				<dd class="data" data-count={researchAreas.length}>{researchAreas.length}</dd>
 			</div>
 			<div>
 				<dt>Active software and platform projects</dt>
-				<dd class="data">{software.length}</dd>
+				<dd class="data" data-count={software.length}>{software.length}</dd>
 			</div>
 			<div>
 				<dt>People in the group</dt>
-				<dd class="data">{people.length}</dd>
+				<dd class="data" data-count={people.length}>{people.length}</dd>
 			</div>
 			<div>
 				<dt>Publications</dt>
-				<dd class="data">{data.publicationCount}</dd>
+				<dd class="data" data-count={data.publicationCount}>{data.publicationCount}</dd>
 			</div>
 		</dl>
 	</section>
@@ -133,15 +162,41 @@
 	<section class="plate-section" id="research" aria-labelledby="research-title">
 		<header class="plate-head">
 			<p class="plate-label">Research</p>
-			<h2 id="research-title">Research directions</h2>
-			<p>
+			<h2 data-split id="research-title">Research directions</h2>
+			<p data-rise>
 				We combine atomistic modelling, electronic structure theory, machine learning, and
 				open software to understand and design colloidal quantum dots.
 			</p>
 		</header>
-		<div class="plate-body studies">
+		<div class="plate-body studies" bind:this={studies}>
+			<!-- Wide screens: the figure stays pinned beside the text and each plate is acquired in turn.
+			     A visual duplicate of the inline figures below, so it is hidden from assistive technology. -->
+			<div class="stage" aria-hidden="true" style={`grid-row: 1 / span ${researchAreas.length}`}>
+				<div class="stage-frame">
+					{#each researchAreas as area, index}
+						{#if area.image}
+							<figure class="plate stage-plate" class:specimen-fit={area.imageFit === 'specimen'} data-index={index}>
+								<figcaption class="plate-strip">
+									<span class="plate-id"><span class="plate-letter">{panelLetters[index]}</span>{area.kicker}</span>
+									{#if area.status}
+										<span class="status data"><span class="status-dot"></span>{area.status}</span>
+									{/if}
+								</figcaption>
+								<div class="plate-field">
+									<img src={asset(area.image)} alt="" fetchpriority="low" onerror={hideMissing} />
+								</div>
+							</figure>
+						{/if}
+					{/each}
+				</div>
+				<div class="stage-index">
+					{#each researchAreas as area, index}
+						<span class="stage-tick"><span class="data">{panelLetters[index]}</span>{area.kicker}</span>
+					{/each}
+				</div>
+			</div>
 			{#each researchAreas as area, index}
-				<article class="study">
+				<article class="study" data-study={index}>
 					{#if area.image}
 						<figure class="plate" class:specimen-fit={area.imageFit === 'specimen'}>
 							<figcaption class="plate-strip">
@@ -152,11 +207,11 @@
 							</figcaption>
 							<div class="plate-field" use:reveal>
 								<!-- The research figures are small (about 140 KB together) and are the page's main content: fetch them after the hero, without waiting for a scroll. -->
-								<img src={asset(area.image)} alt="" fetchpriority="low" onerror={hideMissing} />
+								<img src={asset(area.image)} alt="" fetchpriority="low" onerror={hideMissing} data-scrub />
 							</div>
 						</figure>
 					{/if}
-					<div class="study-text">
+					<div class="study-text" data-rise>
 						<h3>{area.title}</h3>
 						{#if !area.image}
 							<!-- Without a figure there is no plate strip, so area and status follow the title. -->
@@ -180,13 +235,13 @@
 	<section class="plate-section" id="software" aria-labelledby="software-title">
 		<header class="plate-head">
 			<p class="plate-label">Reusable science</p>
-			<h2 id="software-title">Software and resources</h2>
-			<p>
+			<h2 data-split id="software-title">Software and resources</h2>
+			<p data-rise>
 				Open platforms and computational tools developed by the group for model construction,
 				force-field training, excited-state analysis, visualisation, and large-scale simulations.
 			</p>
 		</header>
-		<ul class="plate-body tools">
+		<ul class="plate-body tools" data-stagger>
 			{#each software as item}
 				<li>
 					<a class="tool" href={item.link} target="_blank" rel="noreferrer">
@@ -218,13 +273,13 @@
 	<section class="plate-section" id="people" aria-labelledby="people-title">
 		<header class="plate-head">
 			<p class="plate-label">Team</p>
-			<h2 id="people-title">People</h2>
-			<p>
+			<h2 data-split id="people-title">People</h2>
+			<p data-rise>
 				Current group members working on machine-learning force fields, atomistic quantum dot
 				simulations, electronic structure, and digital platforms.
 			</p>
 		</header>
-		<div class="plate-body people">
+		<div class="plate-body people" data-stagger>
 			{#each people as member}
 				<article class="person">
 					<div class="portrait">
@@ -260,9 +315,9 @@
 		<div class="sub-block">
 			<header class="plate-head compact">
 				<p class="plate-label">Former members</p>
-				<h2>Alumni</h2>
+				<h2 data-split>Alumni</h2>
 			</header>
-			<div class="plate-body roster">
+			<div class="plate-body roster" data-stagger>
 				{#each alumni as member}
 					<article class="entry">
 						<div class="portrait small">
@@ -304,9 +359,9 @@
 		<div class="sub-block">
 			<header class="plate-head compact">
 				<p class="plate-label">Guests and collaborators</p>
-				<h2>Visitors</h2>
+				<h2 data-split>Visitors</h2>
 			</header>
-			<div class="plate-body roster">
+			<div class="plate-body roster" data-stagger>
 				{#each visitors as visitor}
 					<article class="entry no-portrait">
 						<div>
@@ -326,14 +381,14 @@
 	<section class="plate-section" id="publications" aria-labelledby="publications-title">
 		<header class="plate-head">
 			<p class="plate-label">Selected outputs</p>
-			<h2 id="publications-title">Highlighted publications</h2>
-			<p>
+			<h2 data-split id="publications-title">Highlighted publications</h2>
+			<p data-rise>
 				A curated selection from Ivan Infante's Scopus publication record.
 				The complete record is available on the publications page.
 			</p>
 		</header>
 		<div class="plate-body">
-			<ol class="references">
+			<ol class="references" data-stagger>
 				{#each data.highlightedPublications as publication}
 					<li class="reference">
 						<span class="year data">{publication.year}</span>
@@ -348,7 +403,7 @@
 					</li>
 				{/each}
 			</ol>
-			<a class="button outline all-link" href={resolve('publications/')}>
+			<a class="button outline all-link" data-rise href={resolve('publications/')}>
 				View all {data.publicationCount} publications
 				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>
 			</a>
@@ -358,9 +413,9 @@
 	<section class="plate-section" id="news" aria-labelledby="news-title">
 		<header class="plate-head">
 			<p class="plate-label">Updates</p>
-			<h2 id="news-title">News</h2>
+			<h2 data-split id="news-title">News</h2>
 		</header>
-		<div class="plate-body timeline">
+		<div class="plate-body timeline" data-stagger>
 			{#each news as item}
 				<article>
 					<span class="data">{item.date}</span>
@@ -376,10 +431,10 @@
 	<section class="plate-section contact" id="contact" aria-labelledby="contact-title">
 		<header class="plate-head">
 			<p class="plate-label">Contact</p>
-			<h2 id="contact-title">Work with us</h2>
-			<p>{group.heroNote}</p>
+			<h2 data-split id="contact-title">Work with us</h2>
+			<p data-rise>{group.heroNote}</p>
 		</header>
-		<div class="plate-body contact-grid">
+		<div class="plate-body contact-grid" data-stagger>
 			<div>
 				<dl class="contact-details">
 					<div>
@@ -425,6 +480,25 @@
 		background-image: var(--fringes);
 	}
 
+	/* The beam under the pointer: the lattice fringes brighten in a soft spot (fine pointers only). */
+	.hero::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			radial-gradient(circle 360px at var(--mx, 72%) var(--my, 52%), rgba(214, 220, 226, 0.14), transparent 72%),
+			repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.2) 0 1px, transparent 1px 7px);
+		-webkit-mask-image: radial-gradient(circle 340px at var(--mx, 72%) var(--my, 52%), #000 10%, transparent 75%);
+		mask-image: radial-gradient(circle 340px at var(--mx, 72%) var(--my, 52%), #000 10%, transparent 75%);
+		opacity: 0;
+		transition: opacity 900ms var(--ease-out);
+		pointer-events: none;
+	}
+
+	.hero:global(.is-lit)::before {
+		opacity: 1;
+	}
+
 	.hero-strip {
 		position: relative;
 		display: flex;
@@ -446,7 +520,12 @@
 		height: 1px;
 		background: var(--field-rule);
 		transform-origin: left;
-		animation: draw-rule 1100ms var(--ease-out) 200ms both;
+	}
+
+	/* The hero's arrival (this rule drawing in, the beam converging, the specimen focusing) plays on a
+	   first load with motion allowed; arriving by navigation, the page glide carries it. */
+	:global(html.motion:not(.navigated)) .hero-strip::after {
+		animation: draw-rule 1100ms var(--ease-out) 150ms both;
 	}
 
 	.hero-strip .data {
@@ -454,6 +533,7 @@
 	}
 
 	.hero-grid {
+		position: relative;
 		flex: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
@@ -473,6 +553,54 @@
 		font-size: var(--step-4);
 		line-height: 1.02;
 		letter-spacing: -0.025em;
+	}
+
+	h1 .word {
+		display: inline-block;
+		overflow: hidden;
+		padding-bottom: 0.08em;
+		margin-bottom: -0.08em;
+		vertical-align: top;
+	}
+
+	h1 .word > span {
+		display: inline-block;
+	}
+
+	:global(.motion:not(.navigated)) h1 .word > span {
+		animation: word-rise 750ms var(--ease-out) both;
+		animation-delay: calc(var(--i) * 40ms);
+	}
+
+	:global(.motion:not(.navigated)) .hero-strip > span,
+	:global(.motion:not(.navigated)) .lede,
+	:global(.motion:not(.navigated)) .hero-actions {
+		animation: rise 700ms var(--ease-out) both;
+	}
+
+	:global(.motion:not(.navigated)) .hero-strip > span {
+		animation-delay: 120ms;
+	}
+
+	:global(.motion:not(.navigated)) .lede {
+		animation-delay: 200ms;
+	}
+
+	:global(.motion:not(.navigated)) .hero-actions {
+		animation-delay: 280ms;
+	}
+
+	@keyframes word-rise {
+		from {
+			transform: translateY(105%);
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(22px);
+		}
 	}
 
 	.lede {
@@ -495,6 +623,22 @@
 		display: grid;
 		place-items: center;
 		min-width: 0;
+		border-radius: 50%;
+		touch-action: pan-y;
+	}
+
+	.specimen-media {
+		position: relative;
+		width: min(100%, 740px, max(320px, calc(100svh - 260px)));
+		aspect-ratio: 1;
+	}
+
+	.specimen:global(.can-turn) {
+		cursor: grab;
+	}
+
+	.specimen:global(.is-dragging) {
+		cursor: grabbing;
 	}
 
 	/* The illuminated spot of the beam: it converges as the specimen comes into focus. */
@@ -503,17 +647,76 @@
 		inset: -6%;
 		border-radius: 50%;
 		background: radial-gradient(closest-side, #2b3137 0%, #20252a 46%, rgba(18, 20, 23, 0) 100%);
+	}
+
+	:global(html.motion:not(.navigated)) .beam {
 		animation: converge 1500ms var(--ease-out) both;
 	}
 
-	.specimen img {
-		position: relative;
+	.specimen img,
+	.turntable {
+		position: absolute;
+		inset: 0;
 		display: block;
-		width: min(100%, 720px);
-		height: auto;
-		max-height: min(660px, calc(100svh - 300px));
+		width: 100%;
+		height: 100%;
 		object-fit: contain;
-		animation: focus 1500ms var(--ease-out) 100ms both;
+		user-select: none;
+		-webkit-user-drag: none;
+	}
+
+	:global(html.motion:not(.navigated)) .specimen img {
+		animation: focus 1500ms var(--ease-out) both;
+	}
+
+	/* The movie is rendered on black: lighten lets the field, the beam spot and the pointer light show
+	   through wherever the dot is not, as they do through the still's transparency. */
+	.turntable {
+		opacity: 0;
+		mix-blend-mode: lighten;
+		-webkit-mask-image: radial-gradient(closest-side, #000 90%, transparent 100%);
+		mask-image: radial-gradient(closest-side, #000 90%, transparent 100%);
+		transition: opacity 700ms var(--ease-out);
+		pointer-events: none;
+	}
+
+	.specimen:global(.is-live) .turntable {
+		opacity: 1;
+	}
+
+	.specimen:global(.is-live) img {
+		opacity: 0;
+		transition: opacity 0ms 700ms;
+	}
+
+	.turn-hint {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		color: var(--on-field-3);
+		opacity: 0;
+		transform: translateY(6px);
+		transition:
+			opacity 600ms var(--ease-out) 400ms,
+			transform 600ms var(--ease-out) 400ms;
+		pointer-events: none;
+	}
+
+	.turn-hint svg {
+		width: 15px;
+		height: 15px;
+	}
+
+	.specimen:global(.can-turn) .turn-hint {
+		opacity: 1;
+		transform: none;
+	}
+
+	.specimen:global(.is-dragging) .turn-hint {
+		color: var(--signal);
 	}
 
 	.specimen figcaption {
@@ -568,6 +771,34 @@
 	}
 
 	/* ---------- Caption band under the field ---------- */
+	:global(.motion:not(.navigated)) .caption > * {
+		animation: rise 700ms var(--ease-out) both;
+	}
+
+	:global(.motion:not(.navigated)) .caption > :nth-child(1) {
+		animation-delay: 360ms;
+	}
+
+	:global(.motion:not(.navigated)) .caption > :nth-child(2) {
+		animation-delay: 410ms;
+	}
+
+	:global(.motion:not(.navigated)) .caption > :nth-child(3) {
+		animation-delay: 460ms;
+	}
+
+	/* The counters start at zero once the script runs; if it never does, the real numbers appear. */
+	:global(.motion:not(.motion-ready)) [data-count] {
+		opacity: 0;
+		animation: failsafe-show 1ms 2.5s forwards;
+	}
+
+	@keyframes failsafe-show {
+		to {
+			opacity: 1;
+		}
+	}
+
 	.caption {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
@@ -651,9 +882,10 @@
 		align-items: start;
 		padding: clamp(32px, 4vw, 52px) 0;
 		border-top: 1px solid var(--rule);
+		border-left: 0 solid var(--rule);
 	}
 
-	.study:first-child {
+	.study:first-of-type {
 		padding-top: 0;
 		border-top: 0;
 	}
@@ -662,6 +894,136 @@
 		margin: 0;
 		background-color: var(--field);
 		background-image: var(--fringes);
+	}
+
+	/* ---------- Research on wide screens: a pinned stage, one plate acquired per direction ---------- */
+	.stage {
+		display: none;
+	}
+
+	.studies:global(.has-stage) {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+		column-gap: clamp(32px, 4.5vw, 72px);
+		align-items: start;
+	}
+
+	.studies:global(.has-stage) .stage {
+		position: sticky;
+		top: max(96px, calc(50svh - 230px));
+		display: block;
+		grid-column: 1;
+	}
+
+	.stage-frame {
+		position: relative;
+		display: grid;
+		overflow: hidden;
+		background-color: var(--field);
+	}
+
+	.stage-plate {
+		grid-area: 1 / 1;
+		clip-path: inset(0 0 100% 0);
+	}
+
+	.stage-plate:global([data-state='prev']) {
+		z-index: 1;
+		clip-path: inset(0);
+	}
+
+	/* The new plate is acquired top to bottom, behind the scan line (with reduced motion it simply appears). */
+	.stage-plate:global([data-state='active']) {
+		z-index: 2;
+		clip-path: inset(0);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.stage-plate:global([data-state='active']) {
+			transition: clip-path 1000ms var(--ease-out);
+		}
+	}
+
+	.stage-frame::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		background: linear-gradient(
+			180deg,
+			rgba(250, 98, 74, 0) 0,
+			rgba(250, 98, 74, 0) calc(100% - 72px),
+			rgba(250, 98, 74, 0.14) calc(100% - 2px),
+			rgba(250, 98, 74, 0.9) calc(100% - 2px)
+		);
+		opacity: 0;
+		transform: translateY(-100%);
+		pointer-events: none;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.stage:global(.scanning) .stage-frame::after {
+			animation: scan 1000ms var(--ease-out) both;
+		}
+	}
+
+	.stage-index {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		margin-top: 16px;
+	}
+
+	@media (min-width: 1240px) {
+		.stage-index {
+			grid-template-columns: none;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+		}
+	}
+
+	.stage-tick {
+		display: flex;
+		gap: 8px;
+		align-items: baseline;
+		padding-top: 10px;
+		border-top: 2px solid var(--rule);
+		color: var(--ink-3);
+		font-size: var(--small);
+		font-weight: 600;
+		line-height: 1.3;
+		transition:
+			color 400ms var(--ease-out),
+			border-color 400ms var(--ease-out);
+	}
+
+	.stage-tick .data {
+		color: inherit;
+		font-weight: 700;
+	}
+
+	.stage-tick:global(.is-active) {
+		border-top-color: var(--signal);
+		color: var(--ink);
+	}
+
+	.studies:global(.has-stage) .study {
+		grid-column: 2;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
+		min-height: 64svh;
+		padding: 48px 0 48px clamp(24px, 3vw, 40px);
+		border-top-width: 0;
+		border-left-width: 2px;
+		transition: border-left-color 500ms var(--ease-out);
+	}
+
+	.studies:global(.has-stage) .study:global(.is-active) {
+		border-left-color: var(--signal);
+	}
+
+	.studies:global(.has-stage) .study > .plate {
+		display: none;
 	}
 
 	/* The plate's data strip, read like the hero's: identity on the left, state on the right. */
@@ -1254,16 +1616,29 @@
 
 		.specimen {
 			order: -1;
-			width: min(100%, 400px);
-			margin-inline: auto;
+			width: 100%;
+			grid-template-columns: auto 1fr;
+			align-items: center;
+			row-gap: 10px;
 		}
 
-		.specimen img {
-			max-height: none;
+		.specimen-media {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: min(100%, 400px);
 		}
+
+		.turn-hint {
+			position: static;
+			grid-column: 1;
+			grid-row: 2;
+		}
+
 
 		.specimen figcaption {
 			position: static;
+			grid-column: 2;
+			grid-row: 2;
 			justify-self: end;
 		}
 
@@ -1287,7 +1662,7 @@
 			padding-top: 16px;
 		}
 
-		.specimen {
+		.specimen-media {
 			width: min(58vw, 230px);
 		}
 

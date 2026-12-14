@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve, asset } from '$app/paths';
+	import { navigating } from '$app/state';
 	import { group } from '#lib/content/site.ts';
 
 	let { currentPage = 'home' }: { currentPage?: 'home' | 'publications' } = $props();
@@ -21,10 +22,44 @@
 		menuOpen = false;
 	}
 
+	// While a page change is under way, the destination is lit at once, so a click answers before the
+	// next page has been built.
+	const pending = $derived(navigating.to?.url ?? null);
+
 	function isCurrent(item: (typeof navItems)[number]) {
+		if (pending && pending.pathname !== window.location.pathname) {
+			return item.page
+				? pending.pathname.endsWith(`/${item.page}/`)
+				: pending.pathname === home && pending.hash === `#${item.section}`;
+		}
 		if (item.page) return item.page === currentPage;
 		return currentPage === 'home' && item.section === currentSection;
 	}
+
+	let progress: HTMLElement;
+
+	// The reading-progress line: painted once a frame at most, and only while the page scrolls.
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		let frame = 0;
+		const paint = () => {
+			frame = 0;
+			const room = document.documentElement.scrollHeight - innerHeight;
+			progress.style.transform = `scaleX(${room > 0 ? Math.min(1, scrollY / room) : 0})`;
+		};
+		const ask = () => {
+			if (!frame) frame = requestAnimationFrame(paint);
+		};
+		progress.classList.add('is-live');
+		paint();
+		addEventListener('scroll', ask, { passive: true });
+		addEventListener('resize', ask);
+		return () => {
+			cancelAnimationFrame(frame);
+			removeEventListener('scroll', ask);
+			removeEventListener('resize', ask);
+		};
+	});
 
 	onMount(() => {
 		if (currentPage !== 'home' || typeof IntersectionObserver === 'undefined') return;
@@ -53,6 +88,7 @@
 <svelte:window onkeydown={(event) => event.key === 'Escape' && closeMenu()} />
 
 <header class="site-header">
+	<span class="progress" aria-hidden="true" bind:this={progress}></span>
 	<a class="brand" href={home} aria-label="{group.name} home" onclick={closeMenu}>
 		<img class="brand-logo" src={asset(group.logo)} alt="" width="611" height="148" />
 	</a>
@@ -69,7 +105,12 @@
 		<span></span>
 	</button>
 
-	<nav class:open={menuOpen} id="site-navigation" aria-label="Primary navigation">
+	<nav
+		class:open={menuOpen}
+		class:switching={pending !== null}
+		id="site-navigation"
+		aria-label="Primary navigation"
+	>
 		{#each navItems as item}
 			<a
 				href={item.href}
@@ -80,6 +121,7 @@
 						? 'location'
 						: undefined}
 				onclick={closeMenu}
+				data-sveltekit-preload-code={item.page ? 'viewport' : undefined}
 			>
 				{item.label}
 			</a>
@@ -100,6 +142,25 @@
 		padding: 0 var(--gutter);
 		border-bottom: 1px solid var(--rule);
 		background: var(--paper);
+		view-transition-name: site-header;
+	}
+
+	/* How far down the page the reader is: an orange line along the top edge. */
+	.progress {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 3px;
+		background: var(--signal);
+		transform: scaleX(0);
+		transform-origin: left;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	.progress:global(.is-live) {
+		visibility: visible;
 	}
 
 	.brand {
@@ -155,6 +216,12 @@
 
 	nav a.current::after {
 		transform: scaleX(1);
+	}
+
+	/* A page change freezes the screen while the next page is built, so the destination lights at once. */
+	nav.switching a,
+	nav.switching a::after {
+		transition: none;
 	}
 
 	.menu-toggle {

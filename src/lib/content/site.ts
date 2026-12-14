@@ -83,6 +83,12 @@ export const group = {
 	heroImageLarge: 'figures/hero-qd-1400.webp' as const satisfies AssetPath,
 	heroImageAlt:
 		'A CdSe quantum dot capped with oleate and oleylammonium ligands, ray-traced in Kristyx',
+	// One full turn of the same dot (12 s, H.264), ray-traced in Kristyx with OptiX on black; its first
+	// frame is the still above. 640 px for wider screens (1.4 MB), 360 px for phones (0.9 MB).
+	heroTurntable: {
+		large: 'media/qd-turntable-640.mp4' as const satisfies AssetPath,
+		small: 'media/qd-turntable-360.mp4' as const satisfies AssetPath
+	},
 	heroCredit: { label: 'Rendered with Kristyx', href: 'https://kristyx.pages.dev/' }
 };
 
