@@ -75,8 +75,8 @@
 			<figure class="hero-visual reveal" use:reveal>
 				<img
 					src={asset(group.heroImage)}
-					srcset="{asset(group.heroImageSmall)} 553w, {asset(group.heroImage)} 987w"
-					sizes="(max-width: 600px) 92vw, 520px"
+					srcset="{asset(group.heroImageSmall)} 553w, {asset(group.heroImage)} 987w, {asset(group.heroImageLarge)} 1382w"
+					sizes="(max-width: 460px) 92vw, (max-width: 980px) 420px, (max-width: 1800px) 40vw, 740px"
 					alt={group.heroImageAlt}
 					width="987"
 					height="1000"
@@ -503,9 +503,9 @@
 	}
 
 	.hero-visual img {
-		width: min(100%, 900px);
+		width: min(100%, 760px);
 		height: auto;
-		max-height: min(520px, 70vh);
+		max-height: min(740px, 78vh);
 		object-fit: contain;
 		filter: drop-shadow(0 14px 32px rgba(40, 55, 45, 0.10));
 	}

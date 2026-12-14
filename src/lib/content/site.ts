@@ -78,6 +78,7 @@ export const group = {
 		'We welcome collaborations across theory, simulation, synthesis, spectroscopy, device physics, and data-driven materials discovery.',
 	heroImage: 'figures/hero-qd.webp' as const satisfies AssetPath,
 	heroImageSmall: 'figures/hero-qd-560.webp' as const satisfies AssetPath,
+	heroImageLarge: 'figures/hero-qd-1400.webp' as const satisfies AssetPath,
 	heroImageAlt:
 		'A CdSe quantum dot capped with oleate and oleylammonium ligands, ray-traced in Kristyx',
 	heroCredit: { label: 'Rendered with Kristyx', href: 'https://kristyx.pages.dev/' }
