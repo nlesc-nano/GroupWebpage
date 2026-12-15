@@ -91,7 +91,7 @@ export const group = {
 		large: 'media/qd-turntable-640.mp4' as const satisfies AssetPath,
 		small: 'media/qd-turntable-360.mp4' as const satisfies AssetPath
 	},
-	heroCredit: { label: 'Rendered with Kristyx', href: 'https://kristyx.pages.dev/' }
+	heroCredit: { label: 'Rendered with Kristyx', href: 'https://kristyx.org/' }
 };
 
 // Formbricks setup for the collaboration contact form (Settings -> Workspace for
@@ -416,7 +416,7 @@ export const software: SoftwareResource[] = [
 		name: 'Kristyx',
 		description:
 			'Free desktop viewer and builder for molecules, materials, nanocrystals, and quantum-chemistry results, for Windows, macOS, and Linux. It reads CP2K, VASP, Gaussian, ORCA, and many other outputs, shows charges, orbitals, and forces, builds quantum dots with QD Builder, computes MACE energies interactively, and ray-traces publication figures.',
-		link: 'https://kristyx.pages.dev/',
+		link: 'https://kristyx.org/',
 		linkLabel: 'Website and download',
 		tags: ['Viewer and builder', 'Quantum-chemistry results', 'QD Builder', 'MACE', 'Ray tracing'],
 		logo: 'logos/kristyx-web.webp'
