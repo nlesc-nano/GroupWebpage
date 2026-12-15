@@ -3,6 +3,7 @@
 	import { resolve, asset } from '$app/paths';
 	import { navigating } from '$app/state';
 	import { group } from '#lib/content/site.ts';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	let { currentPage = 'home' }: { currentPage?: 'home' | 'publications' } = $props();
 	let menuOpen = $state(false);
@@ -90,7 +91,8 @@
 <header class="site-header">
 	<span class="progress" aria-hidden="true" bind:this={progress}></span>
 	<a class="brand" href={home} aria-label="{group.name} home" onclick={closeMenu}>
-		<img class="brand-logo" src={asset(group.logo)} alt="" width="611" height="148" />
+		<img class="brand-logo light" src={asset(group.logo)} alt="" width="611" height="148" />
+		<img class="brand-logo dark" src={asset(group.logoDark)} alt="" width="611" height="148" />
 	</a>
 
 	<button
@@ -126,6 +128,7 @@
 				{item.label}
 			</a>
 		{/each}
+		<ThemeToggle />
 	</nav>
 </header>
 
@@ -172,6 +175,16 @@
 		display: block;
 		width: auto;
 		height: 48px;
+	}
+
+	/* The dark theme uses the same mark with its navy drawn light; the orange is unchanged. */
+	.brand-logo.dark,
+	:global([data-theme='dark']) .brand-logo.light {
+		display: none;
+	}
+
+	:global([data-theme='dark']) .brand-logo.dark {
+		display: block;
 	}
 
 	nav {
@@ -276,7 +289,7 @@
 			padding: 8px var(--gutter) 20px;
 			border-bottom: 1px solid var(--rule);
 			background: var(--paper);
-			box-shadow: 0 18px 30px -18px rgba(18, 20, 23, 0.25);
+			box-shadow: 0 18px 30px -18px var(--menu-shadow);
 		}
 
 		nav.open {

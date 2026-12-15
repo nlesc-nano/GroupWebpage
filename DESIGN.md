@@ -150,7 +150,8 @@ A cool grey-neutral paper and ink system with a single live signal, the logo ora
 ### Neutral
 - **Cool Paper** (paper): the page ground, the header, the contact form panel. Ink on it measures 17.2:1.
 - **Paper Shade** (paper-2): hover fill for outline buttons.
-- **Caption White** (white): caption bands under a field, the contact section, input fields, term chips, tool logo tiles, hovered tool rows.
+- **Caption Surface** (surface): caption bands under a field, the contact section, input fields, term chips, hovered tool rows.
+- **Logo Plate** (logo-plate): the light tile under software logos, and in the dark theme the shared plate under the partner logos; logos are drawn for white and are never recoloured (the group's own header mark has a light-ink twin for the dark theme).
 - **Specimen Ink** (ink): headings and primary text; also the 1 px top-rule that opens a list or table (readouts, tools, references, news, contact details).
 - **Ink Hover** (ink-hover): hover fill of solid ink buttons, and the bright centre of the hero's beam spot.
 - **Graphite** (ink-2): body copy, ledes on paper, nav links at rest (9.5:1).
@@ -163,6 +164,9 @@ A cool grey-neutral paper and ink system with a single live signal, the logo ora
 - **On-Field Mist** (on-field-2): ledes, data readouts and strip text inside a field (11.8:1).
 - **On-Field Haze** (on-field-3): strip labels and the render credit inside a field (7.2:1).
 - **Highlight Tint** (highlight-tint): background of a highlighted publication on the publications record.
+
+### Dark Theme
+A switch at the end of the header navigation (a full "Dark theme" / "Light theme" row in the phone menu) sets `data-theme` on the root; until the visitor picks, the system setting decides, and `app.html` applies it before the first paint. The dark theme moves only the reading side: Cool Paper becomes Dark Slate (#1a1d21, a step above the field so specimens still read as inset), Paper Shade #23272c, Caption Surface #1f2328, Specimen Ink #eef1f4 (14.9:1), Graphite #c4cbd2 (10.3:1), Slate #9fa8b1 (7.0:1), Hairline #30363d, Strong Hairline #6f7881 (3.8:1), Signal Ink #ff8f78 (7.6:1). Imaging fields, on-field colours, the turntable and the plates are the same in both themes. Solid ink buttons invert (light fill, dark text).
 
 ### Named Rules
 **The Live Signal Rule.** Logo orange marks only what is live now: the current section, focus, a hovered plate, a status or highlight dot. It is never decoration and never body text on paper; text that must be orange on paper uses Signal Ink.
@@ -244,10 +248,10 @@ There are no cards. Content groups are rows between hairlines (tools, references
 - **Error:** status message boxed in a Hairline frame on white; errors switch the border and text to Signal Ink.
 
 ### Navigation
-A sticky paper header with the logo (48 px tall, 40 px on phones) left and sans links right at 1.0625rem/600 in Graphite. Hover and current go to ink. The current section is lit by a 3 px signal-orange underline drawn along the header's bottom edge (scaleX, 320 ms), driven by a scroll-spy band across the middle of the viewport. Under 860 px a 48 px outlined menu toggle opens a full-width paper panel of 52 px rows; the current row shows a 3 px orange bar at its left instead of the underline. Escape closes the menu.
+A sticky paper header with the logo (48 px tall, 40 px on phones) left and sans links right at 1.0625rem/600 in Graphite. Hover and current go to ink. The current section is lit by a 3 px signal-orange underline drawn along the header's bottom edge (scaleX, 320 ms), driven by a scroll-spy band across the middle of the viewport. Under 860 px a 48 px outlined menu toggle opens a full-width paper panel of 52 px rows; the current row shows a 3 px orange bar at its left instead of the underline. Escape closes the menu. The theme switch ends the link row as a 40 px hairline-outlined square showing the theme it switches to (moon in light, sun in dark, 20 px line icons at 1.7 stroke); in the phone panel it is the last row, icon plus "Dark theme" or "Light theme".
 
 ### Data Strip (signature)
-A strip across the top edge of every imaging field. Left: identity in the sans at Label size (On-Field Haze in the hero, On-Field Mist on plates); on a research plate this is the bold white panel letter (a, b, c, d) at 1.25rem/800 followed by the area name. Right: the measured state in mono (the hero's specimen line; a plate's status word after an 8 px orange dot). A 1 px Field Rule closes the strip; in the hero it draws in from the left once on load (1100 ms).
+A strip across the top edge of every imaging field. Left: identity in the sans at Label size (On-Field Haze in the hero, On-Field Mist on plates); on a research plate this is the bold white panel letter (a, b, c, d) at 1.25rem/800 followed by the area name. Right: the measured state in mono (a plate's status word after an 8 px orange dot); the hero's strip carries its identity only. A 1 px Field Rule closes the strip; in the hero it draws in from the left once on load (1100 ms).
 
 ### Research Plate (signature)
 A dark field figure (16:10, fringed) under its data strip, beside the text column. On first entry into view a single scan line sweeps the field top to bottom once (1400 ms); the figure is always fully visible and the sweep only passes over it. On hover the figure brightens to 1.1 and the panel letter turns orange.
@@ -268,6 +272,7 @@ One curve for arrivals, `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`; no bounce. 
 - **Research stage.** From 980 px the figure is sticky beside the four studies; as each study crosses the middle of the viewport its plate wipes in top to bottom (clip-path, 1 s) behind an orange scan line, the a to d index and the study's left rule light orange. Under reduced motion the plates swap instantly and the pinned layout stays. On phones each plate sits inline and settles from a slight zoom as it scrolls.
 - **Scroll entrances (once).** Section headings rise line by line out of masks; intros rise 28 px; lists (software, people, papers, news, contact) cascade 34 px with at most 0.5 s of stagger; readouts count up from zero. Only content below the fold at setup is animated, and setup waits two frames after mount.
 - **Reading progress.** A 3 px orange line along the top edge of the header tracks scroll position.
+- **Theme switch.** The new palette spreads out from the switch in a circle until it covers the screen (clip-path on the view-transition snapshot, 650 ms ease-out); colour transitions pause so the palette lands whole. Under reduced motion, or without View Transitions, it changes at once.
 - **Page glide.** A click lights the destination in the header at once (no underline transition while a page change is under way). The header then holds still while the new page covers the old one in a single cut and settles 22 px upward under it (460 ms); there is no crossfade, so two pages never show through each other. After the first navigation pages skip their own arrival choreography, so the glide is the only arrival, and a section link from another page lands on its section without a smooth scroll.
 
 ## Do's and Don'ts
@@ -277,7 +282,7 @@ One curve for arrivals, `--ease-out: cubic-bezier(0.16, 1, 0.3, 1)`; no bounce. 
 - **Do** put a data strip on every imaging field: sans identity left, mono measurement right, a 1 px Field Rule below.
 - **Do** place section labels in the left rail with the 18 px rule, and light the rail rule and the header underline in orange for the current section.
 - **Do** open lists and tables with a 1 px ink rule and separate rows with 1 px hairlines.
-- **Do** state measurements as text in the strip ("CdSe core 3.7 nm"), with the value's derivation known.
+- **Do** state measurements as text where a strip carries one, with the value's derivation known.
 - **Do** keep motion in service of the specimen and the reading order (see Motion): the turntable is the only thing that loops, every entrance plays once, and under `prefers-reduced-motion` the page is still: the turntable never loads, plates swap without the wipe, and all content shows without JavaScript.
 - **Do** use only real project assets in fields: research figures, portraits, logos, the Kristyx render with its credit.
 

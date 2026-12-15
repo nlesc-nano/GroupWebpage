@@ -80,7 +80,6 @@
 		<meta property="og:url" content={canonicalUrl} />
 	{/if}
 	<meta name="description" content={pageDescription} />
-	<meta name="theme-color" content="#f6f7f8" />
 	<meta name="robots" content="index, follow" />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={group.shortName} />

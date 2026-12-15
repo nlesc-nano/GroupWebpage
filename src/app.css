@@ -7,12 +7,19 @@
 	/* paper and ink */
 	--paper: #f6f7f8;
 	--paper-2: #eceef0;
-	--white: #ffffff;
 	--ink: #121417;
 	--ink-2: #3a4249;
 	--ink-3: #555e66;
 	--rule: #d3d8dd;
 	--rule-2: #7a838b;
+	--surface: #ffffff; /* raised reading surfaces: caption band, chips, inputs */
+	--on-ink: #ffffff; /* text on an ink-filled button */
+	--ink-hover: #2b3137;
+	--logo-plate: #ffffff; /* logos are drawn for white: they keep a light plate in both themes */
+	--selection: #ffd3c9;
+	--signal-tint: #fdf3f0;
+	--scrollbar: #9aa3ab;
+	--menu-shadow: rgba(18, 20, 23, 0.25);
 
 	/* imaging field */
 	--field: #121417;
@@ -59,8 +66,33 @@
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
-	scrollbar-color: #9aa3ab var(--paper);
+	scrollbar-color: var(--scrollbar) var(--paper);
 	caret-color: var(--signal-ink);
+	color-scheme: light;
+}
+
+/* Dark theme: the reading paper goes to dark slate, a step above the imaging fields, which stay as
+   they are in both themes (the specimens, the turntable and the research plates read the same).
+   Chosen by the header switch or, until then, by the system setting; see app.html. */
+:root[data-theme='dark'] {
+	--paper: #1a1d21;
+	--paper-2: #23272c;
+	--surface: #1f2328;
+	--ink: #eef1f4;
+	--ink-2: #c4cbd2;
+	--ink-3: #9fa8b1;
+	--rule: #30363d;
+	--rule-2: #6f7881;
+	--on-ink: #121417;
+	--ink-hover: #cfd6dc;
+	--logo-plate: #e9edf0;
+	--selection: #5a2a20;
+	--signal-tint: #2a201d;
+	--signal-ink: #ff8f78;
+	--ring: #ff7a62;
+	--scrollbar: #4b535b;
+	--menu-shadow: rgba(0, 0, 0, 0.55);
+	color-scheme: dark;
 }
 
 * {
@@ -124,7 +156,7 @@ img {
 }
 
 ::selection {
-	background: #ffd3c9;
+	background: var(--selection);
 	color: var(--ink);
 }
 
@@ -136,7 +168,7 @@ img {
 	padding: 12px 16px;
 	border-radius: 2px;
 	background: var(--ink);
-	color: var(--white);
+	color: var(--on-ink);
 	font-weight: 700;
 	text-decoration: none;
 	transform: translateY(-180%);
@@ -195,11 +227,11 @@ img {
 
 .button.solid {
 	background: var(--ink);
-	color: var(--white);
+	color: var(--on-ink);
 }
 
 .button.solid:hover {
-	background: #2b3137;
+	background: var(--ink-hover);
 }
 
 .button.outline {
@@ -222,8 +254,8 @@ img {
 }
 
 .on-field .button.solid {
-	background: var(--white);
-	color: var(--ink);
+	background: var(--on-field);
+	color: var(--field);
 }
 
 .on-field .button.solid:hover {
@@ -370,6 +402,16 @@ img {
 	object-fit: contain;
 }
 
+/* Partner logos are drawn for white: in the dark theme they share one light plate, never recoloured. */
+:root[data-theme='dark'] .site-footer .footer-logos {
+	width: fit-content;
+	max-width: 100%;
+	gap: 22px;
+	padding: 8px 12px;
+	border-radius: 2px;
+	background: var(--logo-plate);
+}
+
 .site-footer .footer-top {
 	grid-column: 1 / -1;
 	display: flex;
@@ -384,6 +426,24 @@ img {
 	.site-footer {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Switching theme: the new palette spreads out from the switch in a circle (see ThemeToggle);
+   the header joins the page for it, and colour transitions wait so the new palette lands whole. */
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+html.theme-switching .site-header {
+	view-transition-name: none;
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
 }
 
 /* Heading lines rise out of these masks; the padding keeps ascenders and descenders unclipped. */

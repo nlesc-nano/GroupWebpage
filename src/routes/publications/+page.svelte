@@ -212,7 +212,7 @@
 		align-items: start;
 		padding: clamp(28px, 4vw, 48px) var(--gutter);
 		border-bottom: 1px solid var(--rule);
-		background: var(--white);
+		background: var(--surface);
 	}
 
 	.readouts {
@@ -324,7 +324,7 @@
 
 	.publication.highlighted {
 		padding-inline: 18px;
-		background: #fdf3f0;
+		background: var(--signal-tint);
 	}
 
 	.flag {

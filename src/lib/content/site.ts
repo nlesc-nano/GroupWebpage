@@ -65,6 +65,8 @@ export const group = {
 	name: 'Computational and Predictive Nanochemistry Group',
 	shortName: 'InfanteLab',
 	logo: 'logos/infantelab-header.webp' as const satisfies AssetPath,
+	// The same logo with the navy network and "Infante" recoloured light, for the dark theme.
+	logoDark: 'logos/infantelab-header-dark.webp' as const satisfies AssetPath,
 	tagline:
 		'We develop computational methods, artificial intelligence, and open software to understand and accelerate the discovery of colloidal quantum dots, bridging atomistic simulations with data-driven materials design.',
 	pi: 'Prof. Ivan Infante',

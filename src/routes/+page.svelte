@@ -70,8 +70,6 @@
 	<section class="hero on-field" aria-labelledby="hero-title" use:beamLight>
 		<div class="hero-strip">
 			<span>Computational molecular science</span>
-			<!-- Core size is the volume-equivalent diameter of the 993 Cd and Se atoms in the render. No Ø sign: the mono face slashes its zero, so it would read as "0". -->
-			<span class="data">CdSe core 3.7&nbsp;nm · 88&nbsp;oleate · 24&nbsp;oleylammonium</span>
 		</div>
 		<div class="hero-grid">
 			<div class="hero-copy">
@@ -528,10 +526,6 @@
 		animation: draw-rule 1100ms var(--ease-out) 150ms both;
 	}
 
-	.hero-strip .data {
-		color: var(--on-field-2);
-	}
-
 	.hero-grid {
 		position: relative;
 		flex: 1;
@@ -805,7 +799,7 @@
 		gap: clamp(28px, 4vw, 64px);
 		padding: clamp(32px, 4vw, 52px) var(--gutter);
 		border-bottom: 1px solid var(--rule);
-		background: var(--white);
+		background: var(--surface);
 	}
 
 	.caption-pi p {
@@ -834,6 +828,15 @@
 		max-width: 168px;
 		max-height: 44px;
 		object-fit: contain;
+	}
+
+	:global([data-theme='dark']) .caption-logos {
+		width: fit-content;
+		max-width: 100%;
+		gap: 20px;
+		padding: 8px 12px;
+		border-radius: 2px;
+		background: var(--logo-plate);
 	}
 
 	.caption-description {
@@ -1173,7 +1176,7 @@
 		padding: 5px 10px;
 		border: 1px solid var(--rule);
 		border-radius: 2px;
-		background: var(--white);
+		background: var(--surface);
 		color: var(--ink-2);
 		font-size: var(--small);
 		line-height: 1.4;
@@ -1200,7 +1203,7 @@
 	}
 
 	.tool:hover {
-		background: var(--white);
+		background: var(--surface);
 	}
 
 	.tool-logo {
@@ -1212,8 +1215,8 @@
 		overflow: hidden;
 		border: 1px solid var(--rule);
 		border-radius: 2px;
-		background: var(--white);
-		color: var(--ink-3);
+		background: var(--logo-plate);
+		color: var(--field-2);
 		font-size: 1.4rem;
 		font-weight: 700;
 	}
@@ -1225,7 +1228,7 @@
 		height: 100%;
 		padding: 7px;
 		object-fit: contain;
-		background: var(--white);
+		background: var(--logo-plate);
 	}
 
 	.tool-name {
@@ -1505,7 +1508,7 @@
 
 	/* ---------- Contact ---------- */
 	.contact {
-		background: var(--white);
+		background: var(--surface);
 	}
 
 	.contact-grid {
@@ -1651,10 +1654,6 @@
 	@media (max-width: 640px) {
 		.hero-strip {
 			padding-top: 14px;
-		}
-
-		.hero-strip .data {
-			font-size: 0.8125rem;
 		}
 
 		.hero-grid {

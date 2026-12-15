@@ -541,7 +541,7 @@
       "**Do** put a data strip on every imaging field: sans identity left, mono measurement right, a 1 px Field Rule below.",
       "**Do** place section labels in the left rail with the 18 px rule, and light the rail rule and the header underline in orange for the current section.",
       "**Do** open lists and tables with a 1 px ink rule and separate rows with 1 px hairlines.",
-      "**Do** state measurements as text in the strip (\"CdSe core 3.7 nm\"), with the value's derivation known.",
+      "**Do** state measurements as text where a strip carries one, with the value's derivation known.",
       "**Do** keep motion in service of the specimen and the reading order (see Motion): the turntable is the only thing that loops, every entrance plays once, and under `prefers-reduced-motion` the page is still: the turntable never loads, plates swap without the wipe, and all content shows without JavaScript.",
       "**Do** use only real project assets in fields: research figures, portraits, logos, the Kristyx render with its credit."
     ],

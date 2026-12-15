@@ -137,7 +137,7 @@
 		border: 1px solid var(--rule-2);
 		border-radius: 2px;
 		padding: 11px 14px;
-		background: var(--white);
+		background: var(--surface);
 		color: var(--ink);
 		font-size: 1.0625rem;
 		font-weight: 400;
@@ -166,7 +166,7 @@
 		border-radius: 2px;
 		padding: 0 28px;
 		background: var(--ink);
-		color: var(--white);
+		color: var(--on-ink);
 		font-size: 1.0625rem;
 		font-weight: 700;
 		cursor: pointer;
@@ -174,7 +174,7 @@
 	}
 
 	.submit-button:hover:not(:disabled) {
-		background: #2b3137;
+		background: var(--ink-hover);
 	}
 
 	.submit-button:disabled {
@@ -186,7 +186,7 @@
 		margin: 0;
 		padding: 12px 14px;
 		border: 1px solid var(--rule);
-		background: var(--white);
+		background: var(--surface);
 		font-size: var(--small);
 		font-weight: 700;
 	}
