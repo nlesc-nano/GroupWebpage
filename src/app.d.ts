@@ -4,7 +4,10 @@ declare global {
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		interface PageData {
+			/** Title and description for the <head>, link previews and search results (see +layout.svelte). */
+			meta?: { title?: string; description?: string };
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}

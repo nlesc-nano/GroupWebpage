@@ -6,7 +6,7 @@ news, and contact information.
 
 ## Local development
 
-Requirements: a current Node.js LTS release and npm.
+Requirements: Node.js 22.17 or later (SvelteKit 3 needs it) and npm.
 
 ```sh
 npm install
@@ -32,9 +32,10 @@ The production build uses `@sveltejs/adapter-static` and is written to `build/`.
 - `src/routes/publications/+page.svelte` — complete publication record.
 - `scopus_papers.bib` — publication source of truth.
 - `scripts/convert-publications.mjs` — deterministic BibTeX-to-JSON converter.
-- `assets/source-logos/` — original high-resolution logo artwork.
-- `static/logos/` — optimized logos served by the website.
-- `static/photos/` — member and alumni portraits.
+- `assets/` — full-size originals: `photos/`, `figures/` (research images and the Kristyx hero render) and `source-logos/`.
+- `scripts/build-images.mjs` — turns the originals into the small WebP images the site serves.
+- `static/photos/`, `static/figures/`, `static/logos/` — the generated web images (do not edit by hand).
+- `static/social-card.jpg` — the 1200 × 630 link-preview image for LinkedIn, X, Slack and others.
 
 ## Editing site content
 
@@ -44,32 +45,31 @@ array or the `group` object; the Svelte pages consume those values automatically
 Keep public news entries specific and verifiable. Avoid draft notes, placeholder instructions, or
 internal completion checklists in public-facing arrays.
 
-## Member photos
+## Images: photos, figures and logos
 
-Add portraits to `static/photos/` and set the matching `photo` path in `src/lib/content/site.ts`.
-Square images around 400×400 pixels are sufficient because cards display them as small circular
-avatars. If a configured image cannot load, the interface falls back to the person's initials.
+The site never serves an original picture. Originals go in `assets/` (`assets/photos/`,
+`assets/figures/`, `assets/source-logos/`), and `scripts/build-images.mjs` writes a small WebP copy of
+each to `static/`, sized to about twice what the page shows and stripped of camera and GPS data.
 
-See `static/photos/README.md` for the current filename list.
+To add or replace a picture:
 
-## Logos and generated assets
+1. Put the original in the matching `assets/` folder (any size; a phone photo is fine).
+2. If it is new, add a line for it in `scripts/build-images.mjs`.
+3. Run `npm run assets:build`.
+4. Set the path in `src/lib/content/site.ts` without a leading slash, for example
+   `photo: 'photos/jane-doe.webp'`. `npm run check` fails if the file does not exist.
+5. Commit the original and the generated file.
 
-Original project and brand artwork is kept in `assets/source-logos/`. The public site references
-downscaled derivatives in `static/logos/` to avoid shipping multi-megabyte source artwork to users.
+Member photos are shown as small circles; if one is missing the card shows the person's initials.
 
-After replacing a source logo, regenerate the web assets:
-
-```sh
-npm run assets:build
-```
-
-The script creates the InfanteLab header logo, favicon, social preview image, and optimized software
-logos. Commit both the source artwork and generated output.
+The link-preview image `static/social-card.jpg` is composed from the Kristyx hero render and the
+InfanteLab logo. It must stay an opaque JPEG or PNG of 1200 × 630, because LinkedIn shows transparent
+images on black.
 
 ## Publications
 
-`scopus_papers.bib` is the publication source of truth. The current file identifies itself as an
-Ivan Infante Scopus export dated 9 July 2026. Do not manually maintain the generated JSON.
+`scopus_papers.bib` is the publication source of truth: Ivan Infante's Scopus export. Do not
+manually maintain the generated JSON.
 
 After updating or correcting the BibTeX file, regenerate publications:
 
@@ -79,10 +79,6 @@ npm run publications:build
 
 Then review the record count and run `npm run check` and `npm run build`. Highlight selection is
 defined by the converter script and should remain deterministic.
-
-The root-level `citations.csv` and `citations_csv.csv` files are legacy reference exports. They are
-not read by the application or publication converter; archive or remove them once their historical
-value has been confirmed.
 
 ## SEO and deployment URL
 
@@ -94,6 +90,14 @@ PUBLIC_SITE_URL=https://example.org npm run build
 
 When present, it is used to generate canonical URLs and absolute social-image URLs. Open Graph,
 Twitter card, favicon, and Schema.org research-organization metadata are generated automatically.
+Each page can set its own title and description by returning `meta` from its load function (see
+`src/routes/publications/+page.ts`).
+
+After a deploy, paste a page address into the LinkedIn Post Inspector
+(https://www.linkedin.com/post-inspector/) to check the preview; it also makes LinkedIn forget an
+older cached preview.
+
+`static/sitemap.xml` lists the pages for search engines; add a line there when you add a page.
 
 ## Deployment
 
@@ -108,5 +112,8 @@ npm run check
 PUBLIC_SITE_URL=https://example.org npm run build
 ```
 
-Replace the example origin with the real public URL. Verify the homepage, `/publications`, mobile
+Replace the example origin with the real public URL. Verify the homepage, `/publications/`, mobile
 navigation, external links, favicon, and social preview after deployment.
+
+GitHub Pages publishes the site from `main` only (`.github/workflows/deploy-pages.yml`), so changes on
+other branches go live once they are merged into `main`.

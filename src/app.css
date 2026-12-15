@@ -1,26 +1,98 @@
+/*
+ * InfanteLab: the site is a set of micrograph plates.
+ * Reading happens on paper; specimens sit in dark imaging fields.
+ * Orange (the logo's) marks only the live thing: the current section, focus, a hovered plate.
+ */
 :root {
-	font-family:
-		Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-	color: #17201c;
-	background: #f7f6f1;
+	/* paper and ink */
+	--paper: #f6f7f8;
+	--paper-2: #eceef0;
+	--ink: #121417;
+	--ink-2: #3a4249;
+	--ink-3: #555e66;
+	--rule: #d3d8dd;
+	--rule-2: #7a838b;
+	--surface: #ffffff; /* raised reading surfaces: caption band, chips, inputs */
+	--on-ink: #ffffff; /* text on an ink-filled button */
+	--ink-hover: #2b3137;
+	--logo-plate: #ffffff; /* logos are drawn for white: they keep a light plate in both themes */
+	--selection: #ffd3c9;
+	--signal-tint: #fdf3f0;
+	--scrollbar: #9aa3ab;
+	--menu-shadow: rgba(18, 20, 23, 0.25);
+
+	/* imaging field */
+	--field: #121417;
+	--field-2: #1c2025;
+	--field-rule: #2f353b;
+	--on-field: #ffffff;
+	--on-field-2: #c9cfd5;
+	--on-field-3: #9aa3ab;
+	--fringes: repeating-linear-gradient(
+		118deg,
+		rgba(255, 255, 255, 0.035) 0 1px,
+		transparent 1px 7px
+	);
+
+	/* the live signal */
+	--signal: #fa624a;
+	--signal-ink: #b8361f;
+	--ring: #e0452c;
+
+	/* type */
+	--sans: 'Atkinson Hyperlegible Next Variable', 'Segoe UI', system-ui, sans-serif;
+	--mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+	--step-0: 1.125rem;
+	--step-1: 1.25rem;
+	--step-2: clamp(1.35rem, 1.1rem + 0.8vw, 1.6rem);
+	--step-3: clamp(2rem, 1.4rem + 2vw, 3rem);
+	--step-4: clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem);
+	--small: 0.9375rem;
+	--data: 0.875rem;
+
+	/* space */
+	--gutter: clamp(20px, 5vw, 72px);
+	--measure: 68ch;
+	--rail: clamp(150px, 14vw, 220px);
+	--rail-gap: clamp(24px, 4vw, 64px);
+	--section: clamp(72px, 9vw, 136px);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	font-family: var(--sans);
+	font-size: 100%;
+	line-height: 1.6;
+	color: var(--ink);
+	background: var(--paper);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
-	--ink: #17201c;
-	--fg: #17201c;
-	--muted: #5b655f;
-	--paper: #f7f6f1;
-	--panel: rgba(255, 255, 255, 0.4);
-	--panel-strong: rgba(255, 255, 255, 0.62);
-	--line: #dfe2d8;
-	--sage: #6d8f75;
-	--teal: #176e72;
-	--clay: #bb6f4f;
-	--gold: #c99a3f;
-	--radius: 14px;
-	--blur: 46px;
-	--glass: blur(var(--blur)) saturate(190%);
-	--noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	scrollbar-color: var(--scrollbar) var(--paper);
+	caret-color: var(--signal-ink);
+	color-scheme: light;
+}
+
+/* Dark theme: the reading paper goes to dark slate, a step above the imaging fields, which stay as
+   they are in both themes (the specimens, the turntable and the research plates read the same).
+   Chosen by the header switch or, until then, by the system setting; see app.html. */
+:root[data-theme='dark'] {
+	--paper: #1a1d21;
+	--paper-2: #23272c;
+	--surface: #1f2328;
+	--ink: #eef1f4;
+	--ink-2: #c4cbd2;
+	--ink-3: #9fa8b1;
+	--rule: #30363d;
+	--rule-2: #6f7881;
+	--on-ink: #121417;
+	--ink-hover: #cfd6dc;
+	--logo-plate: #e9edf0;
+	--selection: #5a2a20;
+	--signal-tint: #2a201d;
+	--signal-ink: #ff8f78;
+	--ring: #ff7a62;
+	--scrollbar: #4b535b;
+	--menu-shadow: rgba(0, 0, 0, 0.55);
+	color-scheme: dark;
 }
 
 * {
@@ -29,17 +101,43 @@
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: 80px;
 }
 
 body {
 	margin: 0;
 	min-width: 320px;
 	min-height: 100vh;
+	font-size: var(--step-0);
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+	margin: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+	text-wrap: balance;
+	color: var(--ink);
+}
+
+p {
+	text-wrap: pretty;
 }
 
 a {
 	color: inherit;
-	text-decoration: none;
+	text-decoration-color: var(--signal);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.22em;
 }
 
 button,
@@ -48,8 +146,18 @@ textarea {
 	font: inherit;
 }
 
+img {
+	max-width: 100%;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 3px;
+}
+
 ::selection {
-	background: #cadbc5;
+	background: var(--selection);
+	color: var(--ink);
 }
 
 .skip-link {
@@ -57,13 +165,14 @@ textarea {
 	top: 12px;
 	left: 12px;
 	z-index: 100;
-	padding: 10px 14px;
-	border-radius: 6px;
+	padding: 12px 16px;
+	border-radius: 2px;
 	background: var(--ink);
-	color: white;
-	font-weight: 800;
-	transform: translateY(-160%);
-	transition: transform 140ms ease;
+	color: var(--on-ink);
+	font-weight: 700;
+	text-decoration: none;
+	transform: translateY(-180%);
+	transition: transform 160ms var(--ease-out);
 }
 
 .skip-link:focus {
@@ -80,4 +189,295 @@ textarea {
 	clip: rect(0, 0, 0, 0);
 	white-space: nowrap;
 	border: 0;
+}
+
+/* Data, dates and measurements are set in the mono face with tabular figures. */
+.data {
+	font-family: var(--mono);
+	font-size: var(--data);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.01em;
+}
+
+/* Shared buttons */
+.button {
+	display: inline-flex;
+	min-height: 50px;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 0 24px;
+	border: 1px solid transparent;
+	border-radius: 2px;
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-decoration: none;
+	transition:
+		background-color 180ms var(--ease-out),
+		border-color 180ms var(--ease-out),
+		color 180ms var(--ease-out);
+}
+
+.button svg {
+	width: 16px;
+	height: 16px;
+	flex: none;
+}
+
+.button.solid {
+	background: var(--ink);
+	color: var(--on-ink);
+}
+
+.button.solid:hover {
+	background: var(--ink-hover);
+}
+
+.button.outline {
+	border-color: var(--rule-2);
+	color: var(--ink);
+}
+
+.button.outline:hover {
+	border-color: var(--ink);
+	background: var(--paper-2);
+}
+
+/* Inside an imaging field */
+.on-field {
+	color: var(--on-field);
+}
+
+.on-field :focus-visible {
+	outline-color: var(--signal);
+}
+
+.on-field .button.solid {
+	background: var(--on-field);
+	color: var(--field);
+}
+
+.on-field .button.solid:hover {
+	background: var(--signal);
+}
+
+.on-field .button.outline {
+	border-color: #6b747c;
+	color: var(--on-field);
+}
+
+.on-field .button.outline:hover {
+	border-color: var(--on-field);
+	background: rgba(255, 255, 255, 0.06);
+}
+
+/* A section with its label in the left rail, never above the heading. */
+.plate-section {
+	padding: var(--section) var(--gutter);
+	border-top: 1px solid var(--rule);
+}
+
+.plate-head {
+	display: grid;
+	grid-template-columns: var(--rail) minmax(0, 1fr);
+	gap: 8px var(--rail-gap);
+	align-items: baseline;
+	margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.plate-head > .plate-label {
+	grid-column: 1;
+	grid-row: 1;
+}
+
+.plate-label {
+	color: var(--ink-3);
+	font-size: var(--small);
+	font-weight: 600;
+}
+
+.plate-label::before {
+	content: '';
+	display: inline-block;
+	width: 18px;
+	height: 1.5px;
+	margin-right: 10px;
+	vertical-align: 0.3em;
+	background: currentColor;
+	transition:
+		width 260ms var(--ease-out),
+		background-color 260ms var(--ease-out);
+}
+
+.plate-section.is-current .plate-label::before {
+	width: 30px;
+	background: var(--signal);
+}
+
+.plate-head h2 {
+	grid-column: 2;
+	grid-row: 1;
+	font-size: var(--step-3);
+	line-height: 1.08;
+	letter-spacing: -0.015em;
+}
+
+.plate-head > p:not(.plate-label) {
+	grid-column: 2;
+	max-width: var(--measure);
+	margin-top: 14px;
+	color: var(--ink-2);
+}
+
+.plate-body {
+	margin-left: calc(var(--rail) + var(--rail-gap));
+}
+
+@media (max-width: 760px) {
+	.plate-head {
+		grid-template-columns: 1fr;
+	}
+
+	.plate-head > .plate-label,
+	.plate-head h2,
+	.plate-head > p:not(.plate-label) {
+		grid-column: 1;
+		grid-row: auto;
+	}
+
+	/* With no rail to light, a section label would only repeat its heading: phones drop it.
+	   Sub-block labels (alumni, visitors) say more than their headings and stay. */
+	.plate-head:not(.compact) > .plate-label {
+		display: none;
+	}
+
+	.plate-head > .plate-label {
+		order: 2;
+	}
+
+	.plate-head h2 {
+		order: 1;
+	}
+
+	.plate-head > p:not(.plate-label) {
+		order: 3;
+		margin-top: 8px;
+	}
+
+	.plate-body {
+		margin-left: 0;
+	}
+}
+
+/* Site footer, shared by every page. */
+.site-footer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 28px 40px;
+	align-items: center;
+	padding: 40px var(--gutter) 48px;
+	border-top: 1px solid var(--rule);
+	color: var(--ink-2);
+	font-size: var(--small);
+}
+
+.site-footer .footer-name {
+	color: var(--ink);
+	font-weight: 700;
+}
+
+.site-footer .footer-logos {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 28px;
+}
+
+.site-footer .footer-logos img {
+	display: block;
+	width: auto;
+	max-width: 190px;
+	max-height: 46px;
+	object-fit: contain;
+}
+
+/* Partner logos are drawn for white: in the dark theme they share one light plate, never recoloured. */
+:root[data-theme='dark'] .site-footer .footer-logos {
+	width: fit-content;
+	max-width: 100%;
+	gap: 22px;
+	padding: 8px 12px;
+	border-radius: 2px;
+	background: var(--logo-plate);
+}
+
+.site-footer .footer-top {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 12px 24px;
+	padding-top: 22px;
+	border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 640px) {
+	.site-footer {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Switching theme: the new palette spreads out from the switch in a circle (see ThemeToggle);
+   the header joins the page for it, and colour transitions wait so the new palette lands whole. */
+html.theme-switching::view-transition-old(root),
+html.theme-switching::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+html.theme-switching .site-header {
+	view-transition-name: none;
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+	transition: none !important;
+}
+
+/* Heading lines rise out of these masks; the padding keeps ascenders and descenders unclipped. */
+.split-line-mask {
+	padding-block: 0.1em;
+	margin-block: -0.1em;
+}
+
+/* Page to page: the new page covers the old one at once and settles 22 px upward (the offset sits
+   under the header, which holds still); no crossfade, so two pages never show through each other. */
+::view-transition-old(root) {
+	animation: none;
+}
+
+::view-transition-new(root) {
+	animation: page-enter 460ms var(--ease-out) both;
+}
+
+@keyframes page-enter {
+	from {
+		transform: translateY(22px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
 }

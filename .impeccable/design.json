@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T15:26:47.526Z",
+  "title": "Design System: InfanteLab",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Logo Signal Orange",
+        "canonical": "oklch(68.8% 0.191 31.4)",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c1204",
+          "#ac2c1a",
+          "#dc4731",
+          "#fa7862",
+          "#ffa691",
+          "#ffd2c0"
+        ]
+      },
+      "signal-ink": {
+        "role": "primary",
+        "displayName": "Signal Ink",
+        "canonical": "oklch(52.5% 0.170 32.4)",
+        "tonalRamp": [
+          "#240000",
+          "#4c0400",
+          "#771d0d",
+          "#a53623",
+          "#d4523a",
+          "#f27f68",
+          "#ffaa96",
+          "#ffd6c4"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Ember",
+        "canonical": "oklch(61.0% 0.196 31.9)",
+        "tonalRamp": [
+          "#270000",
+          "#500000",
+          "#7d0f00",
+          "#ad2a14",
+          "#de452c",
+          "#fc775f",
+          "#ffa58e",
+          "#ffd2be"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "oklch(97.6% 0.002 247.8)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "oklch(94.8% 0.003 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a3a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Caption White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Specimen Ink",
+        "canonical": "oklch(19.0% 0.007 258.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#808286",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeef1"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "oklch(31.0% 0.014 248.3)",
+        "tonalRamp": [
+          "#090b0e",
+          "#222529",
+          "#3e4347",
+          "#5c6268",
+          "#7c838a",
+          "#9fa6ac",
+          "#c4cacf",
+          "#eaeff4"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "oklch(37.4% 0.016 244.6)",
+        "tonalRamp": [
+          "#090c0e",
+          "#21262a",
+          "#3d4348",
+          "#5b6269",
+          "#7b848b",
+          "#9ea6ad",
+          "#c3cad0",
+          "#e9eff5"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(47.7% 0.017 245.0)",
+        "tonalRamp": [
+          "#080c0e",
+          "#21262a",
+          "#3d4348",
+          "#5a6269",
+          "#7a848c",
+          "#9ea6ae",
+          "#c3cad1",
+          "#e9eff5"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(88.0% 0.009 247.9)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4245",
+          "#5e6265",
+          "#7e8387",
+          "#a1a5aa",
+          "#c6cacd",
+          "#eceff2"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(60.5% 0.016 244.9)",
+        "tonalRamp": [
+          "#090c0e",
+          "#21262a",
+          "#3d4348",
+          "#5b6269",
+          "#7b848c",
+          "#9ea6ad",
+          "#c3cad0",
+          "#e9eff5"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Imaging Field",
+        "canonical": "oklch(19.0% 0.007 258.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#808286",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeef1"
+        ]
+      },
+      "field-2": {
+        "role": "neutral",
+        "displayName": "Field Shade",
+        "canonical": "oklch(24.2% 0.011 254.1)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5d6267",
+          "#7e8389",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#ebeff3"
+        ]
+      },
+      "field-rule": {
+        "role": "neutral",
+        "displayName": "Field Rule",
+        "canonical": "oklch(32.6% 0.013 248.2)",
+        "tonalRamp": [
+          "#090b0e",
+          "#222529",
+          "#3e4347",
+          "#5c6268",
+          "#7c838a",
+          "#a0a6ac",
+          "#c4cacf",
+          "#eaeff4"
+        ]
+      },
+      "on-field": {
+        "role": "neutral",
+        "displayName": "On-Field White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-field-2": {
+        "role": "neutral",
+        "displayName": "On-Field Mist",
+        "canonical": "oklch(85.2% 0.011 248.0)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4246",
+          "#5d6266",
+          "#7e8388",
+          "#a1a6ab",
+          "#c5cace",
+          "#ebeff3"
+        ]
+      },
+      "on-field-3": {
+        "role": "neutral",
+        "displayName": "On-Field Haze",
+        "canonical": "oklch(71.1% 0.016 244.8)",
+        "tonalRamp": [
+          "#090c0e",
+          "#212629",
+          "#3d4348",
+          "#5b6269",
+          "#7b848b",
+          "#9ea6ad",
+          "#c3cad0",
+          "#eaeff4"
+        ]
+      },
+      "highlight-tint": {
+        "role": "neutral",
+        "displayName": "Highlight Tint",
+        "canonical": "oklch(97.1% 0.012 37.4)",
+        "tonalRamp": [
+          "#0d0a09",
+          "#282423",
+          "#46403f",
+          "#675f5d",
+          "#89807d",
+          "#aba3a1",
+          "#cec7c5",
+          "#f3edeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 inside the hero field only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s in the plate head; publication year headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Research plate titles and compact sub-block headings."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Tool, person, reference and news titles; hero lede size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at a 68ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail labels, roles, strip labels, chips, form labels, footer."
+      },
+      "data": {
+        "displayName": "Data (mono)",
+        "purpose": "Readout values, dates, years, the specimen line, status words. Data only."
+      }
+    },
+    "surfaces": [
+      {
+        "name": "fringes",
+        "value": "repeating-linear-gradient(118deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 7px)",
+        "purpose": "Lattice fringes over every imaging field (field colour underneath)."
+      },
+      {
+        "name": "beam-spot",
+        "value": "radial-gradient(closest-side, #2b3137 0%, #20252a 46%, rgba(18,20,23,0) 100%)",
+        "purpose": "The illuminated beam spot behind the hero specimen."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "menu-drop",
+        "value": "0 18px 30px -18px rgba(18, 20, 23, 0.25)",
+        "purpose": "Phone navigation panel only. The system is otherwise flat."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-paper",
+        "value": "outline: 2px solid #e0452c; outline-offset: 3px",
+        "purpose": "Default focus ring on paper (3.9:1)."
+      },
+      {
+        "name": "focus-field",
+        "value": "outline: 2px solid #fa624a; outline-offset: 3px",
+        "purpose": "Focus ring inside imaging fields (6.1:1)."
+      },
+      {
+        "name": "focus-input",
+        "value": "border-color: #121417; outline: 2px solid #e0452c; outline-offset: 1px",
+        "purpose": "Form fields."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing; every transition and keyframe."
+      },
+      {
+        "name": "state-transition",
+        "value": "160-220ms ease-out",
+        "purpose": "Colour, border and background changes on buttons, links, chips, inputs."
+      },
+      {
+        "name": "nav-underline",
+        "value": "transform scaleX 320ms ease-out",
+        "purpose": "Current-section underline in the header (scaleY in the phone menu)."
+      },
+      {
+        "name": "rail-light",
+        "value": "width 18px to 30px, colour to signal, 260ms ease-out",
+        "purpose": "Rail rule of the current section."
+      },
+      {
+        "name": "beam-focus",
+        "value": "focus: blur(14px) brightness(1.35) scale(1.04) to sharp, 1500ms, 100ms delay; converge: opacity 0.4 scale(1.5) to rest, 1500ms; draw-rule: scaleX 0 to 1, 1100ms, 200ms delay",
+        "purpose": "The one authored moment: hero specimen resolves once on load."
+      },
+      {
+        "name": "plate-scan",
+        "value": "scan line translateY(-100%) to 0, fade at end, 1400ms, 150ms delay, once",
+        "purpose": "One-time acquisition when a research plate first enters view; figure always visible."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition durations 0.01ms, scroll-behavior auto",
+        "purpose": "Everything static under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "roster-2",
+        "value": "1100px"
+      },
+      {
+        "name": "stack",
+        "value": "980px"
+      },
+      {
+        "name": "publications-stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone-menu",
+        "value": "860px"
+      },
+      {
+        "name": "rail-collapse",
+        "value": "760px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink action on paper.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Explore research</a>",
+      "css": ".ds-btn{display:inline-flex;min-height:50px;align-items:center;justify-content:center;gap:10px;padding:0 24px;border:1px solid transparent;border-radius:2px;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:1.0625rem;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),border-color 180ms cubic-bezier(0.16,1,0.3,1),color 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:focus-visible{outline:2px solid #e0452c;outline-offset:3px}.ds-btn-primary{background:#121417;color:#fff}.ds-btn-primary:hover{background:#2b3137}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on paper.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">View all publications</a>",
+      "css": ".ds-btn-outline{display:inline-flex;min-height:50px;align-items:center;padding:0 24px;border:1px solid #7a838b;border-radius:2px;background:transparent;color:#121417;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:1.0625rem;font-weight:700;text-decoration:none;transition:border-color 180ms cubic-bezier(0.16,1,0.3,1),background-color 180ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-outline:hover{border-color:#121417;background:#eceef0}.ds-btn-outline:focus-visible{outline:2px solid #e0452c;outline-offset:3px}"
+    },
+    {
+      "name": "Field Buttons",
+      "kind": "button",
+      "refersTo": "button-field-primary",
+      "description": "Primary and outline actions inside an imaging field.",
+      "html": "<div class=\"ds-field-btns\"><a class=\"ds-fb ds-fb-solid\" href=\"#\">Explore research</a><a class=\"ds-fb ds-fb-outline\" href=\"#\">Get in touch</a></div>",
+      "css": ".ds-field-btns{display:flex;gap:14px;padding:24px;background-color:#121417;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,0.035) 0 1px,transparent 1px 7px)}.ds-fb{display:inline-flex;min-height:50px;align-items:center;padding:0 24px;border:1px solid transparent;border-radius:2px;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:1.0625rem;font-weight:700;text-decoration:none;transition:background-color 180ms cubic-bezier(0.16,1,0.3,1),border-color 180ms cubic-bezier(0.16,1,0.3,1)}.ds-fb:focus-visible{outline:2px solid #fa624a;outline-offset:3px}.ds-fb-solid{background:#fff;color:#121417}.ds-fb-solid:hover{background:#fa624a}.ds-fb-outline{border-color:#6b747c;color:#fff}.ds-fb-outline:hover{border-color:#fff;background:rgba(255,255,255,0.06)}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field with label above.",
+      "html": "<label class=\"ds-label\">Your email<input class=\"ds-input\" type=\"email\" placeholder=\"name@institution.org\"></label>",
+      "css": ".ds-label{display:grid;gap:6px;color:#3a4249;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:0.9375rem;font-weight:700}.ds-input{width:100%;min-height:48px;padding:11px 14px;border:1px solid #7a838b;border-radius:2px;background:#fff;color:#121417;font:inherit;font-size:1.0625rem;font-weight:400;transition:border-color 160ms cubic-bezier(0.16,1,0.3,1)}.ds-input:hover{border-color:#555e66}.ds-input:focus-visible{border-color:#121417;outline:2px solid #e0452c;outline-offset:1px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Paper header; current section lit by an orange underline on the bottom edge.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-current\">Research</a><a href=\"#\">Software</a><a href=\"#\">People</a><a href=\"#\">Publications</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px;height:72px;padding:0 24px;border-bottom:1px solid #d3d8dd;background:#f6f7f8}.ds-nav a{position:relative;display:flex;align-items:center;color:#3a4249;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:1.0625rem;font-weight:600;text-decoration:none;transition:color 180ms cubic-bezier(0.16,1,0.3,1)}.ds-nav a::after{content:\"\";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#fa624a;transform:scaleX(0);transform-origin:left;transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}.ds-nav a:hover,.ds-nav a.ds-current{color:#121417}.ds-nav a.ds-current::after,.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid #e0452c;outline-offset:3px}"
+    },
+    {
+      "name": "Method Chip",
+      "kind": "chip",
+      "refersTo": "term-chip",
+      "description": "Static method term under a research plate.",
+      "html": "<ul class=\"ds-terms\"><li>Machine learning force fields</li><li>Active learning</li></ul>",
+      "css": ".ds-terms{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.ds-terms li{padding:5px 10px;border:1px solid #d3d8dd;border-radius:2px;background:#fff;color:#3a4249;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:0.9375rem;line-height:1.4}"
+    },
+    {
+      "name": "Research Plate",
+      "kind": "custom",
+      "refersTo": "plate-strip",
+      "description": "Imaging field with a data strip: panel letter and area left, status dot and mono status right. Letter turns orange on hover.",
+      "html": "<figure class=\"ds-plate\"><figcaption class=\"ds-strip\"><span class=\"ds-id\"><span class=\"ds-letter\">a</span>Surface chemistry</span><span class=\"ds-status\"><span class=\"ds-dot\"></span>Active</span></figcaption><div class=\"ds-pfield\"></div></figure>",
+      "css": ".ds-plate{margin:0;max-width:420px;background-color:#121417;background-image:repeating-linear-gradient(118deg,rgba(255,255,255,0.035) 0 1px,transparent 1px 7px)}.ds-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 14px 10px;border-bottom:1px solid #2f353b;color:#c9cfd5;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:0.9375rem;font-weight:600;line-height:1.3}.ds-id{display:inline-flex;align-items:baseline;gap:12px}.ds-letter{color:#fff;font-size:1.25rem;font-weight:800;line-height:1;transition:color 220ms cubic-bezier(0.16,1,0.3,1)}.ds-plate:hover .ds-letter{color:#fa624a}.ds-status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono,\"Atkinson Hyperlegible Mono Variable\",ui-monospace,monospace);font-size:0.875rem;font-weight:400;font-variant-numeric:tabular-nums}.ds-dot{width:8px;height:8px;border-radius:50%;background:#fa624a}.ds-pfield{aspect-ratio:16/10}"
+    },
+    {
+      "name": "Readout Table",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Ink-ruled definition list of labelled mono values in tabular figures.",
+      "html": "<dl class=\"ds-readouts\"><div><dt>Research directions</dt><dd>4</dd></div><div><dt>People in the group</dt><dd>7</dd></div><div><dt>Publications</dt><dd>164</dd></div></dl>",
+      "css": ".ds-readouts{display:grid;margin:0;max-width:360px;border-top:1px solid #121417}.ds-readouts div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:9px 0;border-bottom:1px solid #d3d8dd}.ds-readouts dt{color:#3a4249;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif);font-size:0.9375rem}.ds-readouts dd{margin:0;color:#121417;font-family:var(--mono,\"Atkinson Hyperlegible Mono Variable\",ui-monospace,monospace);font-size:1.125rem;font-weight:700;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Section Rail Head",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Section label in the left rail with a short rule; the rule lengthens and turns orange when the section is current.",
+      "html": "<header class=\"ds-head ds-current\"><p class=\"ds-rail\">Research</p><h2>Research directions</h2></header>",
+      "css": ".ds-head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:8px 40px;align-items:baseline;font-family:var(--sans,\"Atkinson Hyperlegible Next Variable\",system-ui,sans-serif)}.ds-rail{margin:0;color:#555e66;font-size:0.9375rem;font-weight:600}.ds-rail::before{content:\"\";display:inline-block;width:18px;height:1.5px;margin-right:10px;vertical-align:0.3em;background:currentColor;transition:width 260ms cubic-bezier(0.16,1,0.3,1),background-color 260ms cubic-bezier(0.16,1,0.3,1)}.ds-head.ds-current .ds-rail::before{width:30px;background:#fa624a}.ds-head h2{margin:0;color:#121417;font-size:2.5rem;font-weight:700;line-height:1.08;letter-spacing:-0.015em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Micrograph Plate",
+    "overview": "Every section is a specimen under the beam: lettered, measured and captioned. Reading happens on cool paper in near-black ink. Specimens (the hero render, the research figures, the portraits) sit in dark imaging fields with faint 1 px lattice fringes. Each field carries a data strip along its top edge, with identity on the left and measured state on the right, so the page reads like a stack of instrument plates rather than a run of marketing cards.\n\nThe system is flat, hairline-ruled and quiet. Structure comes from 1 px rules, a left label rail and ink top-rules on lists and tables, not from cards, shadows or radius. One colour is alive: the logo orange marks only the thing that is live at this moment. Motion makes the specimen alive and keeps everything else quiet: the hero dot turns slowly as a ray-traced turntable you can drag, the research figure stays pinned and changes plate by plate as you read, and text arrives once, then holds still.\n\nThe system rejects the category default (navy header, hero over a row of rounded cards) and the previous frosted glass over warm gradient blobs.",
+    "keyCharacteristics": [
+      "Paper for reading, dark imaging fields only for specimens.",
+      "Data strips across the top of every field: sans identity left, mono measurement right.",
+      "Section labels live in a left rail with a short rule, never above the heading.",
+      "Hairline rules (1 px) and 2 px corners; no glass, no blur, no card shadows.",
+      "Orange signals the live thing only; mono sets data only."
+    ],
+    "rules": [
+      {
+        "name": "The Live Signal Rule",
+        "body": "Logo orange marks only what is live now: the current section, focus, a hovered plate, a status or highlight dot. It is never decoration and never body text on paper; text that must be orange on paper uses Signal Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Is for Specimens Rule",
+        "body": "Dark imaging fields hold specimens (renders, figures, portraits) and the page hero. Reading copy, lists and forms stay on paper or caption white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Voice Rule",
+        "body": "Mono is for data only: readouts, dates, years, the specimen line, status. Never for headings, labels, navigation or prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Slashed Zero Rule",
+        "body": "Do not put a Ø sign or a lone zero-like glyph in mono where it could be misread: the mono face slashes its zero. Write measurements as words and units (\"CdSe core 3.7 nm\").",
+        "section": "typography"
+      },
+      {
+        "name": "The Rail Rule",
+        "body": "Section labels live in the left rail with an 18 px rule before them, never above the heading. When the section is current, the rule lengthens to 30 px and turns signal orange.",
+        "section": "layout"
+      },
+      {
+        "name": "The No Glass Rule",
+        "body": "No backdrop blur, no translucent panels, no card shadows. A surface is paper, white or field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set reading on Cool Paper in Specimen Ink, Graphite and Slate; keep every text pairing at or above the measured ratios (17.2, 9.5, 6.2 on paper; 18.5, 11.8, 7.2 on the field).",
+      "**Do** put a data strip on every imaging field: sans identity left, mono measurement right, a 1 px Field Rule below.",
+      "**Do** place section labels in the left rail with the 18 px rule, and light the rail rule and the header underline in orange for the current section.",
+      "**Do** open lists and tables with a 1 px ink rule and separate rows with 1 px hairlines.",
+      "**Do** state measurements as text where a strip carries one, with the value's derivation known.",
+      "**Do** keep motion in service of the specimen and the reading order (see Motion): the turntable is the only thing that loops, every entrance plays once, and under `prefers-reduced-motion` the page is still: the turntable never loads, plates swap without the wipe, and all content shows without JavaScript.",
+      "**Do** use only real project assets in fields: research figures, portraits, logos, the Kristyx render with its credit."
+    ],
+    "donts": [
+      "**Don't** use signal orange (#fa624a) for text on paper (2.8:1); use Signal Ink.",
+      "**Don't** use orange for decoration, backgrounds, or anything that is not live.",
+      "**Don't** set headings, labels, navigation or prose in the mono.",
+      "**Don't** put an eyebrow or kicker line above a heading or title; labels belong in the rail or the data strip.",
+      "**Don't** add scale bars to perspective renders; state the measured size instead.",
+      "**Don't** use radius over 4 px, glass, backdrop blur, card shadows, or rounded cards in a row.",
+      "**Don't** loop anything but the hero turntable, and never hide content that is already on screen in order to animate it back in."
+    ]
+  }
+}
